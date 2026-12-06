@@ -55,6 +55,13 @@
     const raw = window.location.hash.slice(1);
     const requested = decodeFragment(raw);
     if (raw && (requested === null || !aliases.has(requested))) {
+      // Historical citation records can live at their original fragment.
+      // Ordinary HTML fragment navigation already lands on the record.
+      const historical = requested && document.getElementById(requested);
+      if (historical && historical.hasAttribute("data-historical-citation")) {
+        status.hidden = true;
+        return;
+      }
       // Do not pretend an unrecognised link reached its target. Leave its
       // original fragment in the address bar and give the visitor two routes.
       status.textContent = "This old section link is not in the current catalogue. Browse the full list, or open the new catalogue with the same fragment in its address.";

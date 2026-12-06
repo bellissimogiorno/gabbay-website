@@ -107,8 +107,12 @@
     position.textContent = `${index + 1} / ${group.length}`;
     position.setAttribute("aria-label", `Photograph ${index + 1} of ${group.length}`);
     caption.textContent = words;
+    // A browser can drop focus when the button that just advanced is disabled.
+    const focused = document.activeElement;
     previous.disabled = index === 0;
     next.disabled = index === group.length - 1;
+    if (focused === next && next.disabled && !previous.disabled) previous.focus({preventScroll: true});
+    if (focused === previous && previous.disabled && !next.disabled) next.focus({preventScroll: true});
     original.href = anchor.href;
     status.textContent = "Loading photograph…";
     status.hidden = false;

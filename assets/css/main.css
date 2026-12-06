@@ -532,9 +532,10 @@ h2[tabindex="-1"]:focus-visible {
   font-size: inherit;
 }
 
-/* Publications: controls, catalogue records and the citation dialog. */
+/* Shared publication and talk controls, record layout and metadata. */
 
-.publication-fallback {
+.publication-fallback,
+.talk-fallback {
   display: flex;
   flex-wrap: wrap;
   gap: 0.65rem 1.5rem;
@@ -542,23 +543,32 @@ h2[tabindex="-1"]:focus-visible {
 }
 
 .publication-fallback a,
+.talk-fallback a,
 .publication-tab,
+.talk-tab,
 .publication-count,
+.talk-count,
 .publication__year,
+.talk-entry__year,
 .publication__type,
+.talk-entry__type,
 .publication__links,
+.talk-entry__links,
+.talk-entry__sessions,
 .book-feature__meta {
   font-family: var(--mono);
   font-size: inherit;
   letter-spacing: 0.055em;
 }
 
-.publication-fallback a {
+.publication-fallback a,
+.talk-fallback a {
   font-weight: 700;
   text-transform: uppercase;
 }
 
-.publication-tablist {
+.publication-tablist,
+.talk-tablist {
   display: flex;
   width: 100%;
   overflow-x: auto;
@@ -574,21 +584,25 @@ h2[tabindex="-1"]:focus-visible {
   height: 0;
 }
 
-.publication-tablist--scope {
+.publication-tablist--scope,
+.talk-tablist--scope {
   border-bottom-width: 2px;
 }
 
-.publication-tablist--organisation {
+.publication-tablist--organisation,
+.talk-tablist--organisation {
   border-top: 1px solid var(--rule);
   border-bottom-color: var(--rule-strong);
 }
 
-.publication-tab {
+.publication-tab,
+.talk-tab {
   white-space: nowrap;
   cursor: pointer;
 }
 
-.publication-tab + .publication-tab::before {
+.publication-tab + .publication-tab::before,
+.talk-tab + .talk-tab::before {
   position: absolute;
   top: 0.7rem;
   bottom: 0.7rem;
@@ -597,16 +611,19 @@ h2[tabindex="-1"]:focus-visible {
   background: var(--rule);
 }
 
-.publication-tab:hover {
+.publication-tab:hover,
+.talk-tab:hover {
   color: var(--accent-dark);
 }
 
-.publication-tab[aria-selected="true"] {
+.publication-tab[aria-selected="true"],
+.talk-tab[aria-selected="true"] {
   background: var(--surface);
   color: var(--ink);
 }
 
-.publication-tab[aria-selected="true"]::after {
+.publication-tab[aria-selected="true"]::after,
+.talk-tab[aria-selected="true"]::after {
   position: absolute;
   right: 0;
   bottom: -1px;
@@ -616,29 +633,35 @@ h2[tabindex="-1"]:focus-visible {
   content: "";
 }
 
-.publication-panel {
+.publication-panel,
+.talk-panel {
   scroll-margin-top: 6rem;
   padding-top: clamp(2.3rem, 5vw, 3.8rem);
 }
 
-.publication-panel + .publication-panel {
+.publication-panel + .publication-panel,
+.talk-panel + .talk-panel {
   margin-top: clamp(3.5rem, 7vw, 6rem);
   border-top: 1px solid var(--rule-strong);
 }
 
-[data-publications][data-enhanced="true"] .publication-panel {
+[data-publications][data-enhanced="true"] .publication-panel,
+[data-talks][data-enhanced="true"] .talk-panel {
   margin-top: 0;
   border-top: 0;
 }
 
-.publication-count {
+.publication-count,
+.talk-count {
   margin: 0 0 1.8rem;
 
   white-space: nowrap;
 }
 
 .publication-view:focus-visible,
-.publication-panel:focus-visible {
+.publication-panel:focus-visible,
+.talk-view:focus-visible,
+.talk-panel:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 6px;
 }
@@ -650,7 +673,8 @@ h2[tabindex="-1"]:focus-visible {
   overflow-wrap: anywhere;
 }
 
-.publication-group {
+.publication-group,
+.talk-group {
   display: grid;
   grid-template-columns: clamp(9rem, 16vw, 10.5rem) minmax(0, 1fr);
   gap: clamp(1.25rem, 2.5vw, 2rem);
@@ -658,7 +682,8 @@ h2[tabindex="-1"]:focus-visible {
   border-bottom: 1px solid var(--rule-strong);
 }
 
-.publication-group__title {
+.publication-group__title,
+.talk-group__title {
   position: sticky;
   top: 2rem;
   align-self: start;
@@ -667,17 +692,20 @@ h2[tabindex="-1"]:focus-visible {
   font-family: var(--display);
 }
 
-.publication-list {
+.publication-list,
+.talk-list {
   padding: 0;
   margin: 0;
   list-style: none;
 }
 
-.publication-list__item {
+.publication-list__item,
+.talk-list__item {
   margin: 0;
 }
 
-.publication {
+.publication,
+.talk-entry {
   position: relative;
   display: grid;
   grid-template-columns: 4.2rem minmax(0, 1fr);
@@ -685,7 +713,8 @@ h2[tabindex="-1"]:focus-visible {
   padding: 1.7rem 0 1.9rem;
 }
 
-[data-publication-alias] {
+[data-publication-alias],
+[data-talk-alias] {
   position: absolute;
   top: 0;
   left: 0;
@@ -695,21 +724,24 @@ h2[tabindex="-1"]:focus-visible {
   scroll-margin-top: 6rem;
 }
 
-.publication[id] {
+.publication[id],
+.talk-entry[id] {
   scroll-margin-top: 6rem;
 }
 
-.publication__year {
+.publication__year,
+.talk-entry__year {
   color: var(--accent);
 }
 
-.publication__title {
+.publication__title,
+.talk-entry__title {
   margin: 0;
   font-family: var(--display);
   font-size: clamp(1.2rem, 2vw, 1.5rem);
-  font-style: normal;
 }
 
+.publication__title,
 .publication__title cite {
   font-style: normal;
 }
@@ -718,7 +750,8 @@ h2[tabindex="-1"]:focus-visible {
   margin: 0.55rem 0 0;
 }
 
-.publication__bibliography {
+.publication__bibliography,
+.talk-entry__details {
   display: flex;
   flex-wrap: wrap;
   gap: 0.15rem 0;
@@ -731,27 +764,34 @@ h2[tabindex="-1"]:focus-visible {
   margin: 0.45em 0 0;
 }
 
-.publication__bibliography > * {
+.publication__bibliography > *,
+.talk-entry__details > * {
   font-style: normal;
 }
 
-.publication__bibliography > *:not(:last-child)::after {
+.publication__bibliography > *:not(:last-child)::after,
+.talk-entry__details > *:not(:last-child)::after {
   margin: 0 0.55rem;
   color: var(--rule-strong);
   content: "·";
 }
 
 .publication__type,
-.publication__venue {
+.publication__venue,
+.talk-entry__type,
+.talk-entry__event {
   color: var(--teal);
   font-weight: 700;
 }
 
-.publication__type {
+.publication__type,
+.talk-entry__type {
   text-transform: uppercase;
 }
 
-.publication__links {
+.publication__links,
+.talk-entry__links,
+.talk-entry__sessions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem 1.2rem;
@@ -760,14 +800,19 @@ h2[tabindex="-1"]:focus-visible {
   list-style: none;
 }
 
-.publication__links a {
+.publication__links a,
+.talk-entry__links a,
+.talk-entry__sessions a {
   overflow-wrap: anywhere;
 }
 
-.publication-empty {
+.publication-empty,
+.talk-empty {
   padding: 1.5rem 0;
   color: var(--ink-soft);
 }
+
+/* Citation and email dialogs. */
 
 .has-dialog-open {
   overflow: hidden;
@@ -940,168 +985,7 @@ h2[tabindex="-1"]:focus-visible {
   font-weight: 500;
 }
 
-/* Talks catalogue: parallel to the publications index, with its own namespace. */
-
-.talk-fallback {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem 1.5rem;
-  padding: 1rem 0;
-}
-
-.talk-fallback a,
-.talk-tab,
-.talk-count,
-.talk-entry__year,
-.talk-entry__type,
-.talk-entry__links,
-.talk-entry__sessions {
-  font-family: var(--mono);
-  font-size: inherit;
-  letter-spacing: 0.055em;
-}
-
-.talk-fallback a {
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-.talk-tablist {
-  display: flex;
-  width: 100%;
-  overflow-x: auto;
-
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-.talk-tablist--scope {
-  border-bottom-width: 2px;
-}
-
-.talk-tablist--organisation {
-  border-top: 1px solid var(--rule);
-  border-bottom-color: var(--rule-strong);
-}
-
-.talk-tab {
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.talk-tab + .talk-tab::before {
-  position: absolute;
-  top: 0.7rem;
-  bottom: 0.7rem;
-  left: 0;
-  width: 1px;
-  background: var(--rule);
-}
-
-.talk-tab:hover {
-  color: var(--accent-dark);
-}
-
-.talk-tab[aria-selected="true"] {
-  background: var(--surface);
-  color: var(--ink);
-}
-
-.talk-tab[aria-selected="true"]::after {
-  position: absolute;
-  right: 0;
-  bottom: -1px;
-  left: 0;
-  height: 4px;
-  background: var(--accent);
-  content: "";
-}
-
-.talk-panel {
-  scroll-margin-top: 6rem;
-  padding-top: clamp(2.3rem, 5vw, 3.8rem);
-}
-
-.talk-panel + .talk-panel {
-  margin-top: clamp(3.5rem, 7vw, 6rem);
-  border-top: 1px solid var(--rule-strong);
-}
-
-[data-talks][data-enhanced="true"] .talk-panel {
-  margin-top: 0;
-  border-top: 0;
-}
-
-.talk-count {
-  margin: 0 0 1.8rem;
-
-  white-space: nowrap;
-}
-
-.talk-view:focus-visible,
-.talk-panel:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 6px;
-}
-
-.talk-group {
-  display: grid;
-  grid-template-columns: clamp(9rem, 16vw, 10.5rem) minmax(0, 1fr);
-  gap: clamp(1.25rem, 2.5vw, 2rem);
-  padding: 2.25rem 0 0;
-  border-bottom: 1px solid var(--rule-strong);
-}
-
-.talk-group__title {
-  position: sticky;
-  top: 2rem;
-  align-self: start;
-  margin: 0;
-  color: var(--accent-dark);
-  font-family: var(--display);
-}
-
-.talk-list {
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-
-.talk-list__item {
-  margin: 0;
-}
-
-.talk-entry {
-  position: relative;
-  display: grid;
-  grid-template-columns: 4.2rem minmax(0, 1fr);
-  gap: 1.5rem;
-  padding: 1.7rem 0 1.9rem;
-}
-
-[data-talk-alias] {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-  scroll-margin-top: 6rem;
-}
-
-.talk-entry[id] {
-  scroll-margin-top: 6rem;
-}
-
-.talk-entry__year {
-  color: var(--accent);
-}
-
-.talk-entry__title {
-  margin: 0;
-  font-family: var(--display);
-  font-size: clamp(1.2rem, 2vw, 1.5rem);
-}
+/* Talk descriptions and individual sessions. */
 
 .talk-entry__description {
   max-width: 48rem;
@@ -1137,50 +1021,6 @@ h2[tabindex="-1"]:focus-visible {
 
 .talk-entry__description .literal-quote {
   font-style: italic;
-}
-
-.talk-entry__details {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.15rem 0;
-  margin: 0.65rem 0 0;
-
-  font-size: inherit;
-}
-
-.talk-entry__details > * {
-  font-style: normal;
-}
-
-.talk-entry__details > *:not(:last-child)::after {
-  margin: 0 0.55rem;
-  color: var(--rule-strong);
-  content: "·";
-}
-
-.talk-entry__type,
-.talk-entry__event {
-  color: var(--teal);
-  font-weight: 700;
-}
-
-.talk-entry__type {
-  text-transform: uppercase;
-}
-
-.talk-entry__links,
-.talk-entry__sessions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.2rem;
-  padding: 0;
-  margin: 0.9rem 0 0;
-  list-style: none;
-}
-
-.talk-entry__links a,
-.talk-entry__sessions a {
-  overflow-wrap: anywhere;
 }
 
 .talk-entry__sessions {
@@ -1243,11 +1083,6 @@ h2[tabindex="-1"]:focus-visible {
 
 .talk-entry__session-links {
   gap: 0.2rem 1rem;
-}
-
-.talk-empty {
-  padding: 1.5rem 0;
-  color: var(--ink-soft);
 }
 
 .section-actions {

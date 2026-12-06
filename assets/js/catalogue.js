@@ -188,18 +188,11 @@
       });
     };
 
-    const focusTab = (tabs, index) => {
-      const nextTab = tabs[(index + tabs.length) % tabs.length];
-      tabs.forEach((tab) => {
-        tab.tabIndex = tab === nextTab ? 0 : -1;
-      });
-      nextTab.focus();
-      nextTab.scrollIntoView({ block: "nearest", inline: "nearest" });
-      return nextTab;
-    };
-
     const installKeyboardNavigation = (tablist, tabs) => {
       tablist.addEventListener("keydown", (event) => {
+        // Leave browser history shortcuts (including Alt+Left/Right) to the browser.
+        if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey ||
+            event.metaKey || event.shiftKey) return;
         const currentIndex = tabs.indexOf(event.target);
         if (currentIndex < 0) return;
 
@@ -212,7 +205,13 @@
 
         event.preventDefault();
         event.stopPropagation();
-        focusTab(tabs, nextIndex).click();
+        const nextTab = tabs[(nextIndex + tabs.length) % tabs.length];
+        nextTab.click();
+        // Rendering can fail. Keep focus on the current tab unless activation succeeded.
+        if (nextTab.getAttribute("aria-selected") === "true") {
+          nextTab.focus({ preventScroll: true });
+          nextTab.scrollIntoView({ block: "nearest", inline: "nearest" });
+        }
       });
     };
 
@@ -277,7 +276,7 @@
       const value = itemMetadata(item);
       if (view !== "title") return value[view];
 
-      const firstCharacter = value.title.match(/[A-Z]/i)?.[0];
+      const firstCharacter = value.title.normalize("NFD").match(/^\p{L}/u)?.[0];
       return firstCharacter ? firstCharacter.toUpperCase() : "0–9";
     };
 
