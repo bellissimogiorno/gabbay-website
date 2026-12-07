@@ -1,6 +1,84 @@
 (() => {
   "use strict";
 
+  const selectCitation = (code) => {
+    const selection = window.getSelection();
+    if (!selection) return false;
+    const range = document.createRange();
+    range.selectNodeContents(code);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    return true;
+  };
+
+  const legacyCopy = (code, container) => {
+    const textarea = document.createElement("textarea");
+    textarea.value = code.textContent || "";
+    textarea.setAttribute("readonly", "");
+    textarea.setAttribute("aria-hidden", "true");
+    textarea.className = "bibtex-dialog__clipboard-fallback";
+    // A modal makes the rest of the document inert. The temporary field must
+    // stay inside it so browsers can actually focus and select its contents.
+    const previousFocus = document.activeElement;
+    container.append(textarea);
+    textarea.select();
+
+    let copied = false;
+    try {
+      copied = document.execCommand("copy");
+    } catch (_error) {
+      copied = false;
+    }
+    const restoreFocus = document.activeElement === textarea;
+    textarea.remove();
+    if (restoreFocus && previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
+    return copied;
+  };
+
+  async function copyText(code, container, stillActive = () => true) {
+    if (navigator.clipboard?.writeText && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        return true;
+      } catch {
+        if (!stillActive()) return false;
+      }
+    }
+    return legacyCopy(code, container);
+  }
+
+  const list = document.querySelector("[data-bibtex-list]");
+  if (list) {
+    list.addEventListener("click", async (event) => {
+      const button = event.target.closest?.("button[data-bibtex-action]");
+      if (!button) return;
+      const entry = button.closest("[data-bibtex-entry]");
+      if (!entry) return;
+      const code = entry.querySelector("pre code");
+      const status = entry.querySelector("[data-bibtex-status]");
+      if (!code || !status) return;
+      if (button.dataset.bibtexAction === "copy") {
+        const previousFocus = document.activeElement;
+        const stillActive = () => document.activeElement === previousFocus;
+        if (await copyText(code, entry, stillActive)) {
+          status.textContent = "Copied to clipboard.";
+          return;
+        }
+        if (!stillActive()) {
+          status.textContent = "Copy unavailable. Select the entry to copy it.";
+          return;
+        }
+      }
+      code.parentElement.focus({ preventScroll: true });
+      status.textContent = selectCitation(code)
+        ? "Entry selected. Use your browser’s Copy command."
+        : "Select the BibTeX text and use your browser’s Copy command.";
+    });
+    list.querySelectorAll("[data-bibtex-controls]").forEach((controls) => {
+      controls.hidden = false;
+    });
+  }
+
   const dialog = document.querySelector("[data-bibtex-dialog]");
   if (!dialog) return;
 
@@ -77,36 +155,6 @@
     dialog.close();
   };
 
-  const selectCitation = () => {
-    const selection = window.getSelection();
-    if (!selection) return;
-    const range = document.createRange();
-    range.selectNodeContents(code);
-    selection.removeAllRanges();
-    selection.addRange(range);
-  };
-
-  const legacyCopy = () => {
-    const textarea = document.createElement("textarea");
-    textarea.value = code.textContent || "";
-    textarea.setAttribute("readonly", "");
-    textarea.setAttribute("aria-hidden", "true");
-    textarea.className = "bibtex-dialog__clipboard-fallback";
-    // A modal makes the rest of the document inert. The temporary field must
-    // stay inside it so browsers can actually focus and select its contents.
-    dialog.append(textarea);
-    textarea.select();
-
-    let copied = false;
-    try {
-      copied = document.execCommand("copy");
-    } catch (_error) {
-      copied = false;
-    }
-    textarea.remove();
-    return copied;
-  };
-
   const downloadFilename = () => {
     const citationKey = activeTrigger?.dataset.bibtexKey?.trim() || "citation";
     const safeStem = citationKey
@@ -157,14 +205,7 @@
     copyButton.disabled = true;
     let copied = false;
     try {
-      if (navigator.clipboard?.writeText && window.isSecureContext) {
-        await navigator.clipboard.writeText(bibtex);
-        copied = true;
-      } else {
-        copied = legacyCopy();
-      }
-    } catch (_error) {
-      if (isOpen() && session === dialogSession) copied = legacyCopy();
+      copied = await copyText(code, dialog, () => isOpen() && session === dialogSession);
     } finally {
       if (session === dialogSession) copyButton.disabled = false;
     }
@@ -178,7 +219,7 @@
     }
 
     code.parentElement?.focus();
-    selectCitation();
+    selectCitation(code);
     setCopyStatus("Automatic copying was unavailable. The citation is selected for you.", {
       reset: false,
     });

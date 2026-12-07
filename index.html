@@ -255,6 +255,7 @@
         .map((id) => 'publication-topic-' + id);
       
       const talkIds = ["2026084-splv-dbb","20260717-controllers","20260617-hbb","20260617-dbb","20260223-imperial-zkfol","20260219-declarative-bracha-broadcast","20260212-declarative-bracha-broadcast","20251112-circle-zkfol","20250724-splv","20250614-heterogeneous-broadcast","20250606-heterogeneous-broadcast","20250107-ic3","20230703-dagstuhl","20230615-laiv","20230606-spls-topoc","20230516-huawei-edinburgh","20230309-gabbay-talk","20210630-spls","20150218-dissertation","20141209-mls","20070315-dsg-digest","20250416-bctcs-declarative-distributed","20250415-bctcs-shallow-arithmetisation","20240729-splv-polynomial-fol","20231026-htds-semitopologies-semiframes","20230614-types-nominal-agda","20221101-socom","20220530-getco-semitopology","20220329-lfcs","20220316-matchbox","20210429-huawei","20210210-verao","20201007-galois","20200904-frida","20200806-galois","20200805-splv-nominal-datatypes-course","20200623-lfcs","20190813-dagstuhl","20190711-icalp","20180508-fata","20180420-topns","20180413-arw","20171101-imag","20170909-tecw","20161109-conqnf","20160908-conqnf","20160805-conqnf","20160801-whavfo","20160531-lfcs","20160429-birmingham","20160330-hw","20160224-kings","20151028-manchester","20150529-logas","20141022-leeds-2","20141022-leeds-1","20131015-dagstuhl","20130918-strathclyde","20130702-cambridge","20130701-cambridge","201305-abramsky","20130424-imdea","20130423-imdea","201208-duality","20120711-thrslo","20120620-tel-aviv","20120617-bar-ilan","20120607-cilc","20120229-aberdeen","20120210-stp","20111221-barringer","20111214-paris-gdt","20111206-edinburgh-lfcs","20111118-st-andrews","20110923-areasi-birmingham","20110826-nomhs-lfmtp","20110628-ovents-barcelona","20110419-metbnt-bctcs","20110411-metbnt-arw","20110323-nomtss","20110311-genisn","20110222-genisn","20110216-nomt","20101124-stattt","20101116-nomtla","20101007-nomsnq","20100903-pernla","20100714-clonre","20100629-scott-in-scotland","20100604-pernl","20091120-pern","20091111-namidt","20091020-pernt","20091006-nomttnb","20090629-perntu","20090322-taasn","20081022-lawwgd","20080929-natscs","20080926-curhid","20080704-twoaah-wflp","20080630-pisa","20080404-aisb","20080304-curhid","20080228-arboms-arche","20080207-twoaah-dsg","20080128-term-sequent-logics","20080114-semnb-kings","20080111-strbts","200711-tue","200707-lfmtp","200706-wflp","200706-rest-2","200706-rest","200705-mattas","20070518-strbts","200703-spls","200702-city","200702-hw","2006-st-andrews","200612-lmu","2006-cameleon","2006-bath-noml","2006-dsg-lognfs","2006-noma","2006-stp-evoa","2006-lamc","2006-dream-incoun","2006-lfmtp-hienr","200607-oneaah","20060622-conmna","20060613-conmna","2006-evoltn","2006tau4","2006tau3","2006tau2","2006tau1","200603-nomo","200603-funpum","200603-conmls","200603-substitution","200603-hw-separation","200603-NEWss","200602-spls","200601-nomtml","200601-nomr","200601-newcc","200601-framma","200512-kings-autfol","200512-utrecht-oneaah","200511-radboud-noml","200511-amsterdam-alogic","200511-nomas","200510-nomthv","200510-nomr","200508-nomr","200507-munich","200507-resnr","200507-newcc","200507-extnrt","200505-extnrt","200504-istqwt","200503-aspnr","200502-newcc","20041124-oneqfe","200409-nomu","20040826-nomr","20040715-seqcnl","20040514-frelog","20040504-nomtev","20040311-extnt","200402-nomr","200402-lamti","20031209-restart","20030602-semantics-lunch","20030530-lisbon-pi","20030528-lisbon-freshml","20030320-lyon","20030313-manchester","20030302-feb-sem-lunch","200212-jaist","200212-pisa","200211-thempc","200210-mpi","200210-France","200210-IBM","200204-fmhotn"];
+      const talkYears = [2026,2025,2023,2021,2015,2014,2007,2024,2022,2020,2019,2018,2017,2016,2013,2012,2011,2010,2009,2008,2006,2005,2004,2003,2002];
       const talkAliasGroups = [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,["20210529-huawei"],null,null,null,null,null,null,null,null,null,null,null,null,["20170929-tecw"],null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,["2010062-scott-in-scotland"],null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,["200424-oneqfe"],null,null,null,null,null,null,null,null,["1203-restart"],["0603-semantics-lunch"],["0503-Lisbon-pi"],["0503-Lisbon-FreshML"],["0303-Lyon"],["0303-manchester"],["feb-sem-lunch"],null,null,null,null,null,null,null];
       const talkInterfaceIds = ['selected-talks', 'full-talks', 'talk-view-topic'];
       const talkTopicIds = [
@@ -305,6 +306,7 @@
         publicationTopicIds.some((id) => requestedSection === id || requestedSection === id + '-title' || requestedSection.startsWith(id + '--')) ||
         
         talkIds.includes(requestedSection) ||
+        talkYears.some((year) => requestedSection === "talk-date-group-" + year) ||
         talkAliasGroups.some((aliases) => Array.isArray(aliases) && aliases.includes(requestedSection)) ||
         talkInterfaceIds.includes(requestedSection) ||
         talkTopicIds.some((id) => requestedSection === id || requestedSection === id + '-title' || requestedSection.startsWith(id + '--'))
@@ -57375,9 +57377,10 @@ I have a <a href="#food-intolerance">wheat intolerance</a>.</p>
               title="Copy to clipboard"
             >
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path d="M9 5H6v16h12V5h-3"></path>
-                <path d="M9 3h6v4H9z"></path>
-              </svg>
+  <path d="M9 5H6v16h12V5h-3"></path>
+  <path d="M9 3h6v4H9z"></path>
+</svg>
+
             </button>
             <button
               class="bibtex-dialog__close bibtex-dialog__icon-button"
@@ -59062,11 +59065,9 @@ I have a <a href="#food-intolerance">wheat intolerance</a>.</p>
           <h4 id="talk-view-date-title" class="sr-only">Talks by date</h4>
           <div class="talk-groups" data-talk-groups>
             
-              <section class="talk-group" aria-labelledby="talk-date-group-2026">
-                <h4
-                  id="talk-date-group-2026"
-                  class="talk-group__title"
-                >2026</h4>
+              
+              <section class="talk-group" id="talk-date-group-2026" data-talk-year-group aria-labelledby="talk-date-group-2026-title">
+                <h4 id="talk-date-group-2026-title" class="talk-group__title">2026</h4>
                 <ol class="talk-list">
                   
                     
@@ -60145,11 +60146,9 @@ I have a <a href="#food-intolerance">wheat intolerance</a>.</p>
                 </ol>
               </section>
             
-              <section class="talk-group" aria-labelledby="talk-date-group-2025">
-                <h4
-                  id="talk-date-group-2025"
-                  class="talk-group__title"
-                >2025</h4>
+              
+              <section class="talk-group" id="talk-date-group-2025" data-talk-year-group aria-labelledby="talk-date-group-2025-title">
+                <h4 id="talk-date-group-2025-title" class="talk-group__title">2025</h4>
                 <ol class="talk-list">
                   
                     
@@ -61200,11 +61199,9 @@ I have a <a href="#food-intolerance">wheat intolerance</a>.</p>
                 </ol>
               </section>
             
-              <section class="talk-group" aria-labelledby="talk-date-group-2024">
-                <h4
-                  id="talk-date-group-2024"
-                  class="talk-group__title"
-                >2024</h4>
+              
+              <section class="talk-group" id="talk-date-group-2024" data-talk-year-group aria-labelledby="talk-date-group-2024-title">
+                <h4 id="talk-date-group-2024-title" class="talk-group__title">2024</h4>
                 <ol class="talk-list">
                   
                     
@@ -61361,11 +61358,9 @@ I have a <a href="#food-intolerance">wheat intolerance</a>.</p>
                 </ol>
               </section>
             
-              <section class="talk-group" aria-labelledby="talk-date-group-2023">
-                <h4
-                  id="talk-date-group-2023"
-                  class="talk-group__title"
-                >2023</h4>
+              
+              <section class="talk-group" id="talk-date-group-2023" data-talk-year-group aria-labelledby="talk-date-group-2023-title">
+                <h4 id="talk-date-group-2023-title" class="talk-group__title">2023</h4>
                 <ol class="talk-list">
                   
                     
@@ -62466,11 +62461,9 @@ I have a <a href="#food-intolerance">wheat intolerance</a>.</p>
                 </ol>
               </section>
             
-              <section class="talk-group" aria-labelledby="talk-date-group-2022">
-                <h4
-                  id="talk-date-group-2022"
-                  class="talk-group__title"
-                >2022</h4>
+              
+              <section class="talk-group" id="talk-date-group-2022" data-talk-year-group aria-labelledby="talk-date-group-2022-title">
+                <h4 id="talk-date-group-2022-title" class="talk-group__title">2022</h4>
                 <ol class="talk-list">
                   
                     
@@ -63083,11 +63076,9 @@ I have a <a href="#food-intolerance">wheat intolerance</a>.</p>
                 </ol>
               </section>
             
-              <section class="talk-group" aria-labelledby="talk-date-group-2021">
-                <h4
-                  id="talk-date-group-2021"
-                  class="talk-group__title"
-                >2021</h4>
+              
+              <section class="talk-group" id="talk-date-group-2021" data-talk-year-group aria-labelledby="talk-date-group-2021-title">
+                <h4 id="talk-date-group-2021-title" class="talk-group__title">2021</h4>
                 <ol class="talk-list">
                   
                     
@@ -63542,11 +63533,9 @@ I have a <a href="#food-intolerance">wheat intolerance</a>.</p>
                 </ol>
               </section>
             
-              <section class="talk-group" aria-labelledby="talk-date-group-2020">
-                <h4
-                  id="talk-date-group-2020"
-                  class="talk-group__title"
-                >2020</h4>
+              
+              <section class="talk-group" id="talk-date-group-2020" data-talk-year-group aria-labelledby="talk-date-group-2020-title">
+                <h4 id="talk-date-group-2020-title" class="talk-group__title">2020</h4>
                 <ol class="talk-list">
                   
                     
@@ -64481,11 +64470,9 @@ Thanks to the <a href="https://frida2020.galois.com/">FRIDA</a> organisers.</p>
                 </ol>
               </section>
             
-              <section class="talk-group" aria-labelledby="talk-date-group-2019">
-                <h4
-                  id="talk-date-group-2019"
-                  class="talk-group__title"
-                >2019</h4>
+              
+              <section class="talk-group" id="talk-date-group-2019" data-talk-year-group aria-labelledby="talk-date-group-2019-title">
+                <h4 id="talk-date-group-2019-title" class="talk-group__title">2019</h4>
                 <ol class="talk-list">
                   
                     
@@ -64783,11 +64770,9 @@ Thanks to the <a href="https://frida2020.galois.com/">FRIDA</a> organisers.</p>
                 </ol>
               </section>
             
-              <section class="talk-group" aria-labelledby="talk-date-group-2018">
-                <h4
-                  id="talk-date-group-2018"
-                  class="talk-group__title"
-                >2018</h4>
+              
+              <section class="talk-group" id="talk-date-group-2018" data-talk-year-group aria-labelledby="talk-date-group-2018-title">
+                <h4 id="talk-date-group-2018-title" class="talk-group__title">2018</h4>
                 <ol class="talk-list">
                   
                     
@@ -65263,11 +65248,9 @@ A longer paper is <a href="index.html?pubs=full#equzfn">here</a>.</p>
                 </ol>
               </section>
             
-              <section class="talk-group" aria-labelledby="talk-date-group-2017">
-                <h4
-                  id="talk-date-group-2017"
-                  class="talk-group__title"
-                >2017</h4>
+              
+              <section class="talk-group" id="talk-date-group-2017" data-talk-year-group aria-labelledby="talk-date-group-2017-title">
+                <h4 id="talk-date-group-2017-title" class="talk-group__title">2017</h4>
                 <ol class="talk-list">
                   
                     
@@ -65565,11 +65548,9 @@ A longer paper is <a href="index.html?pubs=full#equzfn">here</a>.</p>
                 </ol>
               </section>
             
-              <section class="talk-group" aria-labelledby="talk-date-group-2016">
-                <h4
-                  id="talk-date-group-2016"
-                  class="talk-group__title"
-                >2016</h4>
+              
+              <section class="talk-group" id="talk-date-group-2016" data-talk-year-group aria-labelledby="talk-date-group-2016-title">
+                <h4 id="talk-date-group-2016-title" class="talk-group__title">2016</h4>
                 <ol class="talk-list">
                   
                     
@@ -66734,11 +66715,9 @@ Thanks to the <a href="https://www.lc2016.leeds.ac.uk/schedule.html">Logic Collo
                 </ol>
               </section>
             
-              <section class="talk-group" aria-labelledby="talk-date-group-2015">
-                <h4
-                  id="talk-date-group-2015"
-                  class="talk-group__title"
-                >2015</h4>
+              
+              <section class="talk-group" id="talk-date-group-2015" data-talk-year-group aria-labelledby="talk-date-group-2015-title">
+                <h4 id="talk-date-group-2015-title" class="talk-group__title">2015</h4>
                 <ol class="talk-list">
                   
                     
@@ -67179,11 +67158,9 @@ Thanks to the <a href="https://www.lc2016.leeds.ac.uk/schedule.html">Logic Collo
                 </ol>
               </section>
             
-              <section class="talk-group" aria-labelledby="talk-date-group-2014">
-                <h4
-                  id="talk-date-group-2014"
-                  class="talk-group__title"
-                >2014</h4>
+              
+              <section class="talk-group" id="talk-date-group-2014" data-talk-year-group aria-labelledby="talk-date-group-2014-title">
+                <h4 id="talk-date-group-2014-title" class="talk-group__title">2014</h4>
                 <ol class="talk-list">
                   
                     
@@ -67650,11 +67627,9 @@ Thanks to the <a href="https://www.lc2016.leeds.ac.uk/schedule.html">Logic Collo
                 </ol>
               </section>
             
-              <section class="talk-group" aria-labelledby="talk-date-group-2013">
-                <h4
-                  id="talk-date-group-2013"
-                  class="talk-group__title"
-                >2013</h4>
+              
+              <section class="talk-group" id="talk-date-group-2013" data-talk-year-group aria-labelledby="talk-date-group-2013-title">
+                <h4 id="talk-date-group-2013-title" class="talk-group__title">2013</h4>
                 <ol class="talk-list">
                   
                     
@@ -68657,11 +68632,9 @@ Thanks to César Sánchez and Aleksandar Nanevski, and thanks to Paola Huerta fo
                 </ol>
               </section>
             
-              <section class="talk-group" aria-labelledby="talk-date-group-2012">
-                <h4
-                  id="talk-date-group-2012"
-                  class="talk-group__title"
-                >2012</h4>
+              
+              <section class="talk-group" id="talk-date-group-2012" data-talk-year-group aria-labelledby="talk-date-group-2012-title">
+                <h4 id="talk-date-group-2012-title" class="talk-group__title">2012</h4>
                 <ol class="talk-list">
                   
                     
@@ -69647,11 +69620,9 @@ Special thanks here to Stuart Margolis and the remarkable Plotkin family.</p>
                 </ol>
               </section>
             
-              <section class="talk-group" aria-labelledby="talk-date-group-2011">
-                <h4
-                  id="talk-date-group-2011"
-                  class="talk-group__title"
-                >2011</h4>
+              
+              <section class="talk-group" id="talk-date-group-2011" data-talk-year-group aria-labelledby="talk-date-group-2011-title">
+                <h4 id="talk-date-group-2011-title" class="talk-group__title">2011</h4>
                 <ol class="talk-list">
                   
                     
@@ -71531,11 +71502,9 @@ Special thanks here to Stuart Margolis and the remarkable Plotkin family.</p>
                 </ol>
               </section>
             
-              <section class="talk-group" aria-labelledby="talk-date-group-2010">
-                <h4
-                  id="talk-date-group-2010"
-                  class="talk-group__title"
-                >2010</h4>
+              
+              <section class="talk-group" id="talk-date-group-2010" data-talk-year-group aria-labelledby="talk-date-group-2010-title">
+                <h4 id="talk-date-group-2010-title" class="talk-group__title">2010</h4>
                 <ol class="talk-list">
                   
                     
@@ -72560,11 +72529,9 @@ Special thanks here to Stuart Margolis and the remarkable Plotkin family.</p>
                 </ol>
               </section>
             
-              <section class="talk-group" aria-labelledby="talk-date-group-2009">
-                <h4
-                  id="talk-date-group-2009"
-                  class="talk-group__title"
-                >2009</h4>
+              
+              <section class="talk-group" id="talk-date-group-2009" data-talk-year-group aria-labelledby="talk-date-group-2009-title">
+                <h4 id="talk-date-group-2009-title" class="talk-group__title">2009</h4>
                 <ol class="talk-list">
                   
                     
@@ -73484,11 +73451,9 @@ I also describe a form of substitution that is both capturing (as in nominal ter
                 </ol>
               </section>
             
-              <section class="talk-group" aria-labelledby="talk-date-group-2008">
-                <h4
-                  id="talk-date-group-2008"
-                  class="talk-group__title"
-                >2008</h4>
+              
+              <section class="talk-group" id="talk-date-group-2008" data-talk-year-group aria-labelledby="talk-date-group-2008-title">
+                <h4 id="talk-date-group-2008-title" class="talk-group__title">2008</h4>
                 <ol class="talk-list">
                   
                     
@@ -75237,11 +75202,9 @@ The associated paper is <a href="index.html?pubs=full#arboms">here</a>.</p>
                 </ol>
               </section>
             
-              <section class="talk-group" aria-labelledby="talk-date-group-2007">
-                <h4
-                  id="talk-date-group-2007"
-                  class="talk-group__title"
-                >2007</h4>
+              
+              <section class="talk-group" id="talk-date-group-2007" data-talk-year-group aria-labelledby="talk-date-group-2007-title">
+                <h4 id="talk-date-group-2007-title" class="talk-group__title">2007</h4>
                 <ol class="talk-list">
                   
                     
@@ -76803,11 +76766,9 @@ Sorry that I put the camera on the projector so it picked up the noise from the 
                 </ol>
               </section>
             
-              <section class="talk-group" aria-labelledby="talk-date-group-2006">
-                <h4
-                  id="talk-date-group-2006"
-                  class="talk-group__title"
-                >2006</h4>
+              
+              <section class="talk-group" id="talk-date-group-2006" data-talk-year-group aria-labelledby="talk-date-group-2006-title">
+                <h4 id="talk-date-group-2006-title" class="talk-group__title">2006</h4>
                 <ol class="talk-list">
                   
                     
@@ -81103,11 +81064,9 @@ I repeated this talk as a research seminar with the Babel group at the Universid
                 </ol>
               </section>
             
-              <section class="talk-group" aria-labelledby="talk-date-group-2005">
-                <h4
-                  id="talk-date-group-2005"
-                  class="talk-group__title"
-                >2005</h4>
+              
+              <section class="talk-group" id="talk-date-group-2005" data-talk-year-group aria-labelledby="talk-date-group-2005-title">
+                <h4 id="talk-date-group-2005-title" class="talk-group__title">2005</h4>
                 <ol class="talk-list">
                   
                     
@@ -83899,11 +83858,9 @@ One member of the audience in Nijmegen then kindly invited me to give the talk a
                 </ol>
               </section>
             
-              <section class="talk-group" aria-labelledby="talk-date-group-2004">
-                <h4
-                  id="talk-date-group-2004"
-                  class="talk-group__title"
-                >2004</h4>
+              
+              <section class="talk-group" id="talk-date-group-2004" data-talk-year-group aria-labelledby="talk-date-group-2004-title">
+                <h4 id="talk-date-group-2004-title" class="talk-group__title">2004</h4>
                 <ol class="talk-list">
                   
                     
@@ -85210,11 +85167,9 @@ One member of the audience in Nijmegen then kindly invited me to give the talk a
                 </ol>
               </section>
             
-              <section class="talk-group" aria-labelledby="talk-date-group-2003">
-                <h4
-                  id="talk-date-group-2003"
-                  class="talk-group__title"
-                >2003</h4>
+              
+              <section class="talk-group" id="talk-date-group-2003" data-talk-year-group aria-labelledby="talk-date-group-2003-title">
+                <h4 id="talk-date-group-2003-title" class="talk-group__title">2003</h4>
                 <ol class="talk-list">
                   
                     
@@ -86238,11 +86193,9 @@ I’ll show excerpts from the programs I’ve written and talk about what writin
                 </ol>
               </section>
             
-              <section class="talk-group" aria-labelledby="talk-date-group-2002">
-                <h4
-                  id="talk-date-group-2002"
-                  class="talk-group__title"
-                >2002</h4>
+              
+              <section class="talk-group" id="talk-date-group-2002" data-talk-year-group aria-labelledby="talk-date-group-2002-title">
+                <h4 id="talk-date-group-2002-title" class="talk-group__title">2002</h4>
                 <ol class="talk-list">
                   
                     
@@ -119448,6 +119401,8 @@ It's a simplification, but a useful one in practice.</p>
     
       <script src="assets/js/main.js" defer></script>
     
+    
+      <script src="assets/js/initial-fragment.js" defer></script>
     
       <script src="assets/js/catalogue-motion.js" defer></script>
     

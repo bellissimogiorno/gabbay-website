@@ -7,7 +7,7 @@
     collection: "talks",
     queryKey: "talks",
     topicMarker: "data-talk-topic-groups",
-    anchorSelector: ".talk-entry[id], [data-talk-alias]",
+    anchorSelector: ".talk-entry[id], [data-talk-alias], [data-talk-year-group]",
     emptyText: "The complete talks list is being prepared.",
   });
 })();

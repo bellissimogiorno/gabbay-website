@@ -34,6 +34,11 @@
     const catalogueItems = canonicalPanel
       ? Array.from(canonicalPanel.querySelectorAll(selector("item")))
       : [];
+    // Keep the linked year sections in place while records move between views.
+    // Returning to Date puts each record back into its original year list.
+    const dateLists = datePanel?.querySelector(selector("year-group"))
+      ? new Map(catalogueItems.map((item) => [item, item.parentNode]))
+      : null;
     const sortablePanels = sharedTopics
       ? viewPanels.filter((panel) => panel !== topicPanel)
       : viewPanels;
@@ -370,7 +375,9 @@
 
       try {
         let nextContent;
-        if (catalogueItems.length) {
+        if (dateLists && view === "date") {
+          dateLists.forEach((list, item) => list.append(item));
+        } else if (catalogueItems.length) {
           nextContent = buildGroups(view);
         } else {
           const emptyMessage = document.createElement("p");
@@ -379,8 +386,10 @@
           nextContent = emptyMessage;
         }
 
-        sortablePanels.forEach((panel) => panel.replaceChildren());
-        target.append(nextContent);
+        sortablePanels.forEach((panel) => {
+          if (!dateLists || panel !== datePanel) panel.replaceChildren();
+        });
+        if (nextContent) target.append(nextContent);
         renderedView = view;
         return true;
       } catch (error) {
@@ -550,7 +559,8 @@
         tab.addEventListener("click", () => activateView(tab.dataset[dataName("ViewTab")]));
       });
 
-      if (!synchronizeFromLocation({ restoreAnchor: true })) {
+      const arrivalOwnsAnchor = window.gabbayInitialFragmentId === decodedHash();
+      if (!synchronizeFromLocation({ restoreAnchor: !arrivalOwnsAnchor })) {
         throw new Error(`The requested ${kind} view could not be prepared.`);
       }
       fallbackNavigation.hidden = true;

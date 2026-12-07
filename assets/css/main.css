@@ -1688,11 +1688,6 @@ button:focus-visible,
   outline-offset: 4px;
 }
 
-::selection {
-  background: var(--paper-deep);
-  color: var(--ink);
-}
-
 /* Masthead: emphatic type with a plain portrait frame. */
 
 .hero__roles {
@@ -3004,14 +2999,14 @@ body {
   line-height: 1.4;
 }
 
-:is([data-bibtex-dialog], [data-email-dialog]) .bibtex-dialog__controls {
+.bibtex-dialog__controls {
   display: flex;
   flex: 0 0 auto;
   gap: 0.4rem;
   align-items: center;
 }
 
-:is([data-bibtex-dialog], [data-email-dialog]) .bibtex-dialog__icon-button {
+.bibtex-dialog__controls .bibtex-dialog__icon-button {
   display: grid;
   width: 2.75rem;
   min-width: 2.75rem;
@@ -3027,7 +3022,7 @@ body {
   cursor: pointer;
 }
 
-:is([data-bibtex-dialog], [data-email-dialog]) .bibtex-dialog__icon-button:hover {
+.bibtex-dialog__controls .bibtex-dialog__icon-button:hover {
   border: 0;
   background: color-mix(in srgb, var(--ink) 10%, transparent);
   color: var(--ink);
@@ -3035,17 +3030,17 @@ body {
   transform: none;
 }
 
-:is([data-bibtex-dialog], [data-email-dialog]) .bibtex-dialog__icon-button:focus-visible {
+.bibtex-dialog__controls .bibtex-dialog__icon-button:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 
-:is([data-bibtex-dialog], [data-email-dialog]) .bibtex-dialog__icon-button:disabled {
+.bibtex-dialog__controls .bibtex-dialog__icon-button:disabled {
   cursor: wait;
   opacity: 0.55;
 }
 
-:is([data-bibtex-dialog], [data-email-dialog]) .bibtex-dialog__icon-button svg {
+.bibtex-dialog__controls .bibtex-dialog__icon-button svg {
   width: 1.35rem;
   height: 1.35rem;
   fill: none;
@@ -3055,7 +3050,7 @@ body {
   stroke-linejoin: round;
 }
 
-:is([data-bibtex-dialog], [data-email-dialog]) .bibtex-dialog__icon-button path {
+.bibtex-dialog__controls .bibtex-dialog__icon-button path {
   vector-effect: non-scaling-stroke;
 }
 
@@ -3098,12 +3093,12 @@ body {
     color: CanvasText;
   }
 
-  :is([data-bibtex-dialog], [data-email-dialog]) .bibtex-dialog__icon-button {
+  .bibtex-dialog__controls .bibtex-dialog__icon-button {
     border: 1px solid ButtonText;
     color: ButtonText;
   }
 
-  :is([data-bibtex-dialog], [data-email-dialog]) .bibtex-dialog__icon-button:hover {
+  .bibtex-dialog__controls .bibtex-dialog__icon-button:hover {
     border: 1px solid Highlight;
     background: Highlight;
     color: HighlightText;
@@ -3704,6 +3699,11 @@ html:not(.is-exploring) .hero {
     border: 0;
     background: var(--zone-bg, var(--surface));
     box-shadow: inset 0 -4px 0 var(--vertical-marker);
+  }
+
+  /* Combined with the page's 2rem scroll padding, this clears the 4rem navigation strip. */
+  .is-exploring [data-talk-year-group] {
+    scroll-margin-top: 2rem;
   }
 
   .site-section {

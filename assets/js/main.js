@@ -359,7 +359,7 @@
     const id = event.detail?.id;
     if (!sectionForId(id)) return;
     if (event.detail.anchor && event.detail.anchor === idFromHash()) {
-      syncFromLocation({ scroll: true });
+      syncFromLocation({ scroll: event.detail.anchor !== window.gabbayInitialFragmentId });
     } else {
       moveToSection(id, { updateHistory: false, focus: false });
     }

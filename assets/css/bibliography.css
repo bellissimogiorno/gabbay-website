@@ -1,0 +1,44 @@
+.bibtex-entry__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--zone-publications);
+}
+
+.bibtex-entry__header h2 {
+  align-self: center;
+  margin: 0;
+}
+
+.bibtex-entry__header [role="status"] {
+  grid-column: 1 / -1;
+  color: var(--ink-soft);
+  line-height: 1.35;
+}
+
+.bibtex-entry__header [role="status"]:not(:empty) {
+  margin-block-start: .45rem;
+}
+
+[data-bibtex-entry] pre {
+  margin-block-start: 0;
+}
+
+[data-bibtex-entry] pre,
+[data-bibtex-entry] pre code {
+  cursor: text;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+@media (max-width: 30rem) {
+  .bibtex-entry__header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bibtex-entry__header .bibtex-dialog__controls {
+    justify-self: end;
+  }
+}
