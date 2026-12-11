@@ -521,6 +521,15 @@ h2[tabindex="-1"]:focus-visible {
   margin: 0.55rem 0 0;
 }
 
+.research-theme__description > p {
+  margin: 0;
+}
+
+/* The nominal topic's NEW gloss continues the last paragraph on the same line. */
+.research-theme__description > p:last-of-type {
+  display: inline;
+}
+
 .research-theme__links {
   display: flex;
   flex-wrap: wrap;

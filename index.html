@@ -514,18 +514,19 @@ I have a <a href="#food-intolerance">wheat intolerance</a>.</p>
 </p>
           <div class="research-theme__body">
             <h3><a href="#publication-topic-decentralised-systems" data-panel-primary>Decentralised systems</a></h3>
-            <p class="research-theme__description">
-              Semitopology, blockchain models and mathematical structures for cooperation without central control.
-              
-            </p>
+            <div class="research-theme__description">
+              <p>I’ve done a lot of work on understanding decentralised / distributed systems using tools from topology and logic.  A fundamental insight here is that the notion of <em class="literal-quote">“quorum”</em> from distributed protocols can be identified with the notion of <em class="literal-quote">“nonempty open set”</em> from topology.  From this we obtain new mathematics (like <a href="#semtad">semitopologies</a> and <a href="#semasa">semiframes</a>) and new ways of specifying and reasoning about distributed protocols (like <a href="#decdaa">Bracha Broadcast</a>, <a href="#decasp">Paxos</a>, or <a href="#hettrb">Heterogeneous Bracha Broadcast</a>).</p>
+
+              <!-- -->
+            </div>
             <ul class="publication__links research-theme__links" aria-label="Decentralised systems papers and resources">
               
               
-              <li><a href="#algub">Algebras of UTxO blockchains</a></li>
-              
-              <li><a href="#semitopology-jlc">Semitopology</a></li>
+              <li><a href="#semtad">Semitopology</a></li>
               
               <li><a href="#semiframes">Semiframes</a></li>
+              
+              <li><a href="#algub">Algebras of UTxO blockchains</a></li>
               
               
             </ul>
@@ -555,10 +556,11 @@ I have a <a href="#food-intolerance">wheat intolerance</a>.</p>
 </p>
           <div class="research-theme__body">
             <h3><a href="#publication-topic-cryptography" data-panel-primary>Cryptography</a></h3>
-            <p class="research-theme__description">
-              Arithmetisation of first-order logic and cryptographic proofs over finite models.
-              
-            </p>
+            <div class="research-theme__description">
+              <p>Cryptography has clever ways of <em class="literal-quote">“proving”</em> relations on data, where a <em class="literal-quote">“cryptographic proof”</em> is a certificate — similar to a hash — whose generation proves (subject to technical assumptions) that the data is in the relation.  So: if I give you a cryptographic proof that my data is in some relation, then you know that it is, even if I don’t show you my data!  Because if it were not, then it would be computationally infeasible for me to generate the cryptographic proof.  A fundamental insight here is that these cryptographically provable relations can be directly identified with what logicians call <em class="literal-quote">“logical judgement forms”</em>, and by this analogy we can extend cryptographic proofs to directly apply to <a href="#arithmetising-logic">truth of arbitrary logical predicates over finite models</a> (think: correctness properties of any finite logic or computation). Notably, this translation is simple, direct, and does not go through a notion of <em class="literal-quote">“virtual machine”</em>; this is not a deep programmatic encoding, it is a direct translation of logical validity to cryptographic proofs.  The result is an (IMO) simple and attractive connection between the proof-schemes devised by cryptographers, and the logics and programming languages for formal specification.  A proof-of-concept prototype has been implemented as the <a href="https://github.com/zkFOL/zkfol/">zkFOL compiler</a>, which is freely available on GitHub.</p>
+
+              <!-- -->
+            </div>
             <ul class="publication__links research-theme__links" aria-label="Cryptography papers and resources">
               
               
@@ -577,13 +579,14 @@ I have a <a href="#food-intolerance">wheat intolerance</a>.</p>
           <p class="research-theme__symbol research-theme__symbol--new" aria-hidden="true">И</p>
           <div class="research-theme__body">
             <h3><a href="#publication-topic-nominal-sets-and-foundations" data-panel-primary>Nominal sets and foundations</a></h3>
-            <p class="research-theme__description">
-              A mathematical account of names, binding, freshness, and alpha-equivalence, grounded in nominal sets and the Gabbay–Pitts model.
-              
+            <div class="research-theme__description">
+              <p>An account of names, binding, freshness, and alpha-equivalence, grounded in the <a href="#newaas-jv">Gabbay-Pitts model</a> of syntax-with-binding over nominal sets (equivalently: <a href="#thesis">Fraenkel-Mostowski set theory</a>).  The fundamental insight here is that names can be treated as a foundational datatype (like numbers and functions) with specific properties, namely: <a href="#equzfn"><em>equivariance</em></a> (the property of being able to permutatively rename while preserving logical validity) and <em>fresh-name generation</em> (the <a href="NEW.html">И-quantifier</a>’s or <em>gensym</em>’s  <em class="literal-quote">“for a fresh name”</em>).  Out of this comes a remarkable richness of mathematical structure which follows particularly closely how names are used in normal mathematical discourse.  One point of topical interest is how this might interact with AI-supported formal proofs: if you want to work on integrating <a href="#fountl">nominal techniques</a> into AI-supported formalisation of informal mathematics (i.e. <em class="literal-quote">“normal maths papers”</em>) then please do not hesitate to let me know how I can help.</p>
+
+              <!--
               The <span class="new-quantifier">NEW</span> quantifier
-              <span aria-hidden="true">И</span> means <q class="literal-quote">“for a fresh name”</q>.
-              
-            </p>
+              <span aria-hidden="true">И</span> means <q class="literal-quote">“for a fresh name”</q>
+               -->
+            </div>
             <ul class="publication__links research-theme__links" aria-label="Nominal sets and foundations papers and resources">
               
               <li><a href="NEW.html">Meet the <span class="new-quantifier">NEW</span> quantifier</a></li>
@@ -594,6 +597,8 @@ I have a <a href="#food-intolerance">wheat intolerance</a>.</p>
               <li><a href="#newaas">LICS 1999 paper</a></li>
               
               <li><a href="#newaas-jv">Journal paper</a></li>
+              
+              <li><a href="#equzfn">Journal paper</a></li>
               
               
             </ul>
@@ -606,10 +611,11 @@ I have a <a href="#food-intolerance">wheat intolerance</a>.</p>
           <p class="research-theme__symbol" aria-hidden="true">⊢</p>
           <div class="research-theme__body">
             <h3><a href="#publication-topic-logic-and-proof-theory" data-panel-primary>Logic and proof theory</a></h3>
-            <p class="research-theme__description">
-              Nominal algebra, quantifiers, proof search, equational reasoning and the structure of logical derivations.
-              
-            </p>
+            <div class="research-theme__description">
+              <p>Nominal algebra, quantifiers, proof search, equational reasoning and the structure of logical derivations.</p>
+
+              <!-- -->
+            </div>
             <ul class="publication__links research-theme__links" aria-label="Logic and proof theory papers and resources">
               
               
@@ -630,10 +636,11 @@ I have a <a href="#food-intolerance">wheat intolerance</a>.</p>
           <p class="research-theme__symbol" aria-hidden="true">⊨</p>
           <div class="research-theme__body">
             <h3><a href="#publication-topic-semantics-and-duality" data-panel-primary>Semantics and duality</a></h3>
-            <p class="research-theme__description">
-              Mathematical models of logic and computation, including nominal semantics, lattices, topology and representation theorems.
-              
-            </p>
+            <div class="research-theme__description">
+              <p>Mathematical models of logic and computation, including nominal semantics, lattices, topology and representation theorems.</p>
+
+              <!-- -->
+            </div>
             <ul class="publication__links research-theme__links" aria-label="Semantics and duality papers and resources">
               
               
@@ -654,10 +661,11 @@ I have a <a href="#food-intolerance">wheat intolerance</a>.</p>
           <p class="research-theme__symbol" aria-hidden="true">→</p>
           <div class="research-theme__body">
             <h3><a href="#publication-topic-rewriting-and-unification" data-panel-primary>Rewriting and unification</a></h3>
-            <p class="research-theme__description">
-              Rewriting, substitution and unification in the presence of names, binding and alpha-equivalence.
-              
-            </p>
+            <div class="research-theme__description">
+              <p>Rewriting, substitution and unification in the presence of names, binding and alpha-equivalence.</p>
+
+              <!-- -->
+            </div>
             <ul class="publication__links research-theme__links" aria-label="Rewriting and unification papers and resources">
               
               
@@ -678,10 +686,11 @@ I have a <a href="#food-intolerance">wheat intolerance</a>.</p>
           <p class="research-theme__symbol" aria-hidden="true">λ</p>
           <div class="research-theme__body">
             <h3><a href="#publication-topic-lambda-calculus-and-metaprogramming" data-panel-primary>Lambda calculus and metaprogramming</a></h3>
-            <p class="research-theme__description">
-              Lambda-calculi, contexts, staged computation and syntax with meta-variables.
-              
-            </p>
+            <div class="research-theme__description">
+              <p>Lambda-calculi, contexts, staged computation and syntax with meta-variables.</p>
+
+              <!-- -->
+            </div>
             <ul class="publication__links research-theme__links" aria-label="Lambda calculus and metaprogramming papers and resources">
               
               
@@ -702,10 +711,11 @@ I have a <a href="#food-intolerance">wheat intolerance</a>.</p>
           <p class="research-theme__symbol" aria-hidden="true">π</p>
           <div class="research-theme__body">
             <h3><a href="#publication-topic-programming-languages-and-processes" data-panel-primary>Programming languages and processes</a></h3>
-            <p class="research-theme__description">
-              Programming with binders, types, operational semantics and process calculi.
-              
-            </p>
+            <div class="research-theme__description">
+              <p>Programming with binders, types, operational semantics and process calculi.</p>
+
+              <!-- -->
+            </div>
             <ul class="publication__links research-theme__links" aria-label="Programming languages and processes papers and resources">
               
               
@@ -2526,6 +2536,229 @@ I have a <a href="#food-intolerance">wheat intolerance</a>.</p>
   class="publication-list__item"
   data-publication-item
   
+  data-publication-id="declarative-distributed-semitopologies"
+  data-publication-date="2026-12"
+  data-publication-year="2026"
+  data-publication-title="Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies"
+  data-publication-topic="Logic and proof theory"
+  data-publication-topics="Distributed algorithms|Modal logic|Three-valued logic|Semitopology|Formal verification"
+  data-publication-type="Journal article"
+>
+  <article
+    class="publication"
+    data-clickable-panel
+    id="declarative-distributed-semitopologies"
+    
+  >
+    
+      
+        <span id="decdaa" data-publication-alias aria-hidden="true"></span>
+      
+    
+    <div class="entry-marker publication__marker">
+      
+        <span class="entry-marker__type publication__type">
+          <span class="sr-only">Publication type: </span>Journal article
+        </span>
+      
+      <span class="entry-marker__year publication__year" aria-hidden="true">2026</span>
+      
+        <span class="publication__code" data-publication-code="decdaa"><span class="sr-only">Paper code: </span>decdaa</span>
+      
+    </div>
+    <div class="publication__body">
+      <h5 class="publication__title"><cite>Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</cite></h5>
+
+      
+        <p class="publication__authors">Murdoch J. Gabbay</p>
+      
+
+      <p class="publication__bibliography publication__bibliography--venue">
+        
+          <cite class="publication__venue"><a class="publication__venue-link" href="https://doi.org/10.1093/jigpal/jzag015">Logic Journal of the IGPL</a></cite>
+        
+        
+        
+        
+        
+          <span>
+            vol. 34, no. 6
+          </span>
+        
+        
+        
+        
+          <span>article jzag015</span>
+        
+        
+        
+          <span>
+            Oxford University Press
+          </span>
+        
+        
+        
+        
+        
+        
+          <time datetime="2026-12">
+            2026-12
+          </time>
+        
+        
+        
+          <span>online <time datetime="2026-11-30">30 November 2026</time></span>
+        
+        
+      </p>
+      <p class="catalogue-compact-metadata">
+        <span>Murdoch J. Gabbay</span>
+        
+          <cite><a href="https://doi.org/10.1093/jigpal/jzag015">Logic Journal of the IGPL</a></cite>
+        
+      </p>
+      
+      
+
+      
+
+      
+
+      
+      
+      
+        <ul class="publication__links" aria-label="Copies and identifiers"><li>
+              <a href="https://arxiv.org/pdf/2512.21137" data-panel-primary>
+                Author PDF<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
+            </li>
+          
+          
+          
+          
+            <li>
+              <a href="https://doi.org/10.1093/jigpal/jzag015" title="DOI: 10.1093/jigpal/jzag015">
+                Publisher / DOI<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
+            </li>
+          
+          
+          
+            <li>
+              <a
+                href="gabbay_bib.html#gabbay:declarative-distributed-semitopologies"
+                aria-controls="publication-bibtex-dialog"
+                aria-haspopup="dialog"
+                data-bibtex-trigger
+                data-bibtex-key="gabbay:declarative-distributed-semitopologies"
+                data-bibtex-title="Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies"
+              >
+                BibTeX<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
+              <template data-bibtex-source>@article&#123;gabbay:declarative-distributed-semitopologies,
+  author = &#123;Murdoch J. Gabbay&#125;,
+  title = &#123;&#123;Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies&#125;&#125;,
+  journal = &#123;Logic Journal of the IGPL&#125;,
+  volume = &#123;34&#125;,
+  number = &#123;6&#125;,
+  eid = &#123;jzag015&#125;,
+  publisher = &#123;Oxford University Press&#125;,
+  year = &#123;2026&#125;,
+  month = dec,
+  note = &#123;Article jzag015&#125;,
+  doi = &#123;10.1093/jigpal/jzag015&#125;,
+  eprint = &#123;2512.21137&#125;,
+  archivePrefix = &#123;arXiv&#125;,
+  primaryClass = &#123;cs.LO&#125;,
+  url = &#123;https://doi.org/10.1093/jigpal/jzag015&#125;
+&#125;</template>
+            </li>
+          
+          
+          
+          
+            <li>
+              <a href="https://arxiv.org/abs/2512.21137">
+                Repository record<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
+            </li></ul>
+      
+
+    </div>
+  </article>
+</li>
+
+                  
+                    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<li
+  class="publication-list__item"
+  data-publication-item
+  
   data-publication-id="equational-reasoning-permutation-fixed-points"
   data-publication-date="2026-07-15"
   data-publication-year="2026"
@@ -3752,204 +3985,6 @@ I have a <a href="#food-intolerance">wheat intolerance</a>.</p>
                   class="publication-group__title"
                 >2025</h4>
                 <ol class="publication-list">
-                  
-                    
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<li
-  class="publication-list__item"
-  data-publication-item
-  
-  data-publication-id="declarative-distributed-semitopologies"
-  data-publication-date="2025-12-24"
-  data-publication-year="2025"
-  data-publication-title="Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies"
-  data-publication-topic="Logic and proof theory"
-  data-publication-topics="Distributed algorithms|Modal logic|Three-valued logic|Semitopology|Formal verification"
-  data-publication-type="Preprint"
->
-  <article
-    class="publication"
-    data-clickable-panel
-    id="declarative-distributed-semitopologies"
-    
-  >
-    
-      
-        <span id="decdaa" data-publication-alias aria-hidden="true"></span>
-      
-    
-    <div class="entry-marker publication__marker">
-      
-        <span class="entry-marker__type publication__type">
-          <span class="sr-only">Publication type: </span>Preprint
-        </span>
-      
-      <span class="entry-marker__year publication__year" aria-hidden="true">2025</span>
-      
-        <span class="publication__code" data-publication-code="decdaa"><span class="sr-only">Paper code: </span>decdaa</span>
-      
-    </div>
-    <div class="publication__body">
-      <h5 class="publication__title"><cite>Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</cite></h5>
-
-      
-        <p class="publication__authors">Murdoch J. Gabbay</p>
-      
-
-      <p class="publication__bibliography publication__bibliography--venue">
-        
-          <cite class="publication__venue"><a class="publication__venue-link" href="https://arxiv.org/abs/2512.21137">arXiv</a></cite>
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-          <time datetime="2025-12-24">
-            24 December 2025
-          </time>
-        
-        
-        
-        
-          <span>latest revision <time datetime="2026-05-13">13 May 2026</time></span>
-        
-      </p>
-      <p class="catalogue-compact-metadata">
-        <span>Murdoch J. Gabbay</span>
-        
-      </p>
-      
-      
-
-      
-
-      
-
-      
-      
-      
-        <ul class="publication__links" aria-label="Copies and identifiers"><li>
-              <a href="https://arxiv.org/pdf/2512.21137" data-panel-primary>
-                Author PDF<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
-            </li>
-          
-          
-          
-          
-            <li>
-              <a href="https://arxiv.org/abs/2512.21137" title="DOI: 10.48550/arXiv.2512.21137">
-                arXiv<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
-            </li>
-          
-          
-          
-            <li>
-              <a
-                href="gabbay_bib.html#gabbay:declarative-distributed-semitopologies"
-                aria-controls="publication-bibtex-dialog"
-                aria-haspopup="dialog"
-                data-bibtex-trigger
-                data-bibtex-key="gabbay:declarative-distributed-semitopologies"
-                data-bibtex-title="Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies"
-              >
-                BibTeX<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
-              <template data-bibtex-source>@misc&#123;gabbay:declarative-distributed-semitopologies,
-  author = &#123;Murdoch J. Gabbay&#125;,
-  title = &#123;&#123;Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies&#125;&#125;,
-  howpublished = &#123;arXiv preprint arXiv:2512.21137&#125;,
-  year = &#123;2025&#125;,
-  month = dec,
-  doi = &#123;10.48550/arXiv.2512.21137&#125;,
-  eprint = &#123;2512.21137&#125;,
-  archivePrefix = &#123;arXiv&#125;,
-  primaryClass = &#123;cs.LO&#125;,
-  url = &#123;https://doi.org/10.48550/arXiv.2512.21137&#125;
-&#125;</template>
-            </li></ul>
-      
-
-    </div>
-  </article>
-</li>
-
                   
                     
 
@@ -26269,6 +26304,225 @@ I have a <a href="#food-intolerance">wheat intolerance</a>.</p>
   class="publication-list__item"
   data-publication-item
   data-publication-replica="decentralised-systems"
+  data-publication-id="declarative-distributed-semitopologies"
+  data-publication-date="2026-12"
+  data-publication-year="2026"
+  data-publication-title="Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies"
+  data-publication-topic="Logic and proof theory"
+  data-publication-topics="Distributed algorithms|Modal logic|Three-valued logic|Semitopology|Formal verification"
+  data-publication-type="Journal article"
+>
+  <article
+    class="publication"
+    data-clickable-panel
+    
+    id="publication-topic-decentralised-systems--declarative-distributed-semitopologies"
+  >
+    
+    <div class="entry-marker publication__marker">
+      
+        <span class="entry-marker__type publication__type">
+          <span class="sr-only">Publication type: </span>Journal article
+        </span>
+      
+      <span class="entry-marker__year publication__year" aria-hidden="true">2026</span>
+      
+        <span class="publication__code" data-publication-code="decdaa"><span class="sr-only">Paper code: </span>decdaa</span>
+      
+    </div>
+    <div class="publication__body">
+      <h5 class="publication__title"><cite>Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</cite></h5>
+
+      
+        <p class="publication__authors">Murdoch J. Gabbay</p>
+      
+
+      <p class="publication__bibliography publication__bibliography--venue">
+        
+          <cite class="publication__venue"><a class="publication__venue-link" href="https://doi.org/10.1093/jigpal/jzag015">Logic Journal of the IGPL</a></cite>
+        
+        
+        
+        
+        
+          <span>
+            vol. 34, no. 6
+          </span>
+        
+        
+        
+        
+          <span>article jzag015</span>
+        
+        
+        
+          <span>
+            Oxford University Press
+          </span>
+        
+        
+        
+        
+        
+        
+          <time datetime="2026-12">
+            2026-12
+          </time>
+        
+        
+        
+          <span>online <time datetime="2026-11-30">30 November 2026</time></span>
+        
+        
+      </p>
+      <p class="catalogue-compact-metadata">
+        <span>Murdoch J. Gabbay</span>
+        
+          <cite><a href="https://doi.org/10.1093/jigpal/jzag015">Logic Journal of the IGPL</a></cite>
+        
+      </p>
+      
+      
+
+      
+
+      
+
+      
+      
+      
+        <ul class="publication__links" aria-label="Copies and identifiers"><li>
+              <a href="https://arxiv.org/pdf/2512.21137" data-panel-primary>
+                Author PDF<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
+            </li>
+          
+          
+          
+          
+            <li>
+              <a href="https://doi.org/10.1093/jigpal/jzag015" title="DOI: 10.1093/jigpal/jzag015">
+                Publisher / DOI<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
+            </li>
+          
+          
+          
+            <li>
+              <a
+                href="gabbay_bib.html#gabbay:declarative-distributed-semitopologies"
+                aria-controls="publication-bibtex-dialog"
+                aria-haspopup="dialog"
+                data-bibtex-trigger
+                data-bibtex-key="gabbay:declarative-distributed-semitopologies"
+                data-bibtex-title="Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies"
+              >
+                BibTeX<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
+              <template data-bibtex-source>@article&#123;gabbay:declarative-distributed-semitopologies,
+  author = &#123;Murdoch J. Gabbay&#125;,
+  title = &#123;&#123;Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies&#125;&#125;,
+  journal = &#123;Logic Journal of the IGPL&#125;,
+  volume = &#123;34&#125;,
+  number = &#123;6&#125;,
+  eid = &#123;jzag015&#125;,
+  publisher = &#123;Oxford University Press&#125;,
+  year = &#123;2026&#125;,
+  month = dec,
+  note = &#123;Article jzag015&#125;,
+  doi = &#123;10.1093/jigpal/jzag015&#125;,
+  eprint = &#123;2512.21137&#125;,
+  archivePrefix = &#123;arXiv&#125;,
+  primaryClass = &#123;cs.LO&#125;,
+  url = &#123;https://doi.org/10.1093/jigpal/jzag015&#125;
+&#125;</template>
+            </li>
+          
+          
+          
+          
+            <li>
+              <a href="https://arxiv.org/abs/2512.21137">
+                Repository record<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
+            </li></ul>
+      
+
+    </div>
+  </article>
+</li>
+
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<li
+  class="publication-list__item"
+  data-publication-item
+  data-publication-replica="decentralised-systems"
   data-publication-id="consistent-histories"
   data-publication-date="2026-07-15"
   data-publication-year="2026"
@@ -26830,200 +27084,6 @@ I have a <a href="#food-intolerance">wheat intolerance</a>.</p>
   archivePrefix = &#123;arXiv&#125;,
   primaryClass = &#123;cs.LO&#125;,
   url = &#123;https://doi.org/10.1017/S096012952510042X&#125;
-&#125;</template>
-            </li></ul>
-      
-
-    </div>
-  </article>
-</li>
-
-        
-          
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<li
-  class="publication-list__item"
-  data-publication-item
-  data-publication-replica="decentralised-systems"
-  data-publication-id="declarative-distributed-semitopologies"
-  data-publication-date="2025-12-24"
-  data-publication-year="2025"
-  data-publication-title="Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies"
-  data-publication-topic="Logic and proof theory"
-  data-publication-topics="Distributed algorithms|Modal logic|Three-valued logic|Semitopology|Formal verification"
-  data-publication-type="Preprint"
->
-  <article
-    class="publication"
-    data-clickable-panel
-    
-    id="publication-topic-decentralised-systems--declarative-distributed-semitopologies"
-  >
-    
-    <div class="entry-marker publication__marker">
-      
-        <span class="entry-marker__type publication__type">
-          <span class="sr-only">Publication type: </span>Preprint
-        </span>
-      
-      <span class="entry-marker__year publication__year" aria-hidden="true">2025</span>
-      
-        <span class="publication__code" data-publication-code="decdaa"><span class="sr-only">Paper code: </span>decdaa</span>
-      
-    </div>
-    <div class="publication__body">
-      <h5 class="publication__title"><cite>Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</cite></h5>
-
-      
-        <p class="publication__authors">Murdoch J. Gabbay</p>
-      
-
-      <p class="publication__bibliography publication__bibliography--venue">
-        
-          <cite class="publication__venue"><a class="publication__venue-link" href="https://arxiv.org/abs/2512.21137">arXiv</a></cite>
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-          <time datetime="2025-12-24">
-            24 December 2025
-          </time>
-        
-        
-        
-        
-          <span>latest revision <time datetime="2026-05-13">13 May 2026</time></span>
-        
-      </p>
-      <p class="catalogue-compact-metadata">
-        <span>Murdoch J. Gabbay</span>
-        
-      </p>
-      
-      
-
-      
-
-      
-
-      
-      
-      
-        <ul class="publication__links" aria-label="Copies and identifiers"><li>
-              <a href="https://arxiv.org/pdf/2512.21137" data-panel-primary>
-                Author PDF<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
-            </li>
-          
-          
-          
-          
-            <li>
-              <a href="https://arxiv.org/abs/2512.21137" title="DOI: 10.48550/arXiv.2512.21137">
-                arXiv<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
-            </li>
-          
-          
-          
-            <li>
-              <a
-                href="gabbay_bib.html#gabbay:declarative-distributed-semitopologies"
-                aria-controls="publication-bibtex-dialog"
-                aria-haspopup="dialog"
-                data-bibtex-trigger
-                data-bibtex-key="gabbay:declarative-distributed-semitopologies"
-                data-bibtex-title="Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies"
-              >
-                BibTeX<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
-              <template data-bibtex-source>@misc&#123;gabbay:declarative-distributed-semitopologies,
-  author = &#123;Murdoch J. Gabbay&#125;,
-  title = &#123;&#123;Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies&#125;&#125;,
-  howpublished = &#123;arXiv preprint arXiv:2512.21137&#125;,
-  year = &#123;2025&#125;,
-  month = dec,
-  doi = &#123;10.48550/arXiv.2512.21137&#125;,
-  eprint = &#123;2512.21137&#125;,
-  archivePrefix = &#123;arXiv&#125;,
-  primaryClass = &#123;cs.LO&#125;,
-  url = &#123;https://doi.org/10.48550/arXiv.2512.21137&#125;
 &#125;</template>
             </li></ul>
       
@@ -28835,6 +28895,225 @@ I have a <a href="#food-intolerance">wheat intolerance</a>.</p>
   class="publication-list__item"
   data-publication-item
   data-publication-replica="declarative-distributed-protocols"
+  data-publication-id="declarative-distributed-semitopologies"
+  data-publication-date="2026-12"
+  data-publication-year="2026"
+  data-publication-title="Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies"
+  data-publication-topic="Logic and proof theory"
+  data-publication-topics="Distributed algorithms|Modal logic|Three-valued logic|Semitopology|Formal verification"
+  data-publication-type="Journal article"
+>
+  <article
+    class="publication"
+    data-clickable-panel
+    
+    id="publication-topic-declarative-distributed-protocols--declarative-distributed-semitopologies"
+  >
+    
+    <div class="entry-marker publication__marker">
+      
+        <span class="entry-marker__type publication__type">
+          <span class="sr-only">Publication type: </span>Journal article
+        </span>
+      
+      <span class="entry-marker__year publication__year" aria-hidden="true">2026</span>
+      
+        <span class="publication__code" data-publication-code="decdaa"><span class="sr-only">Paper code: </span>decdaa</span>
+      
+    </div>
+    <div class="publication__body">
+      <h5 class="publication__title"><cite>Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</cite></h5>
+
+      
+        <p class="publication__authors">Murdoch J. Gabbay</p>
+      
+
+      <p class="publication__bibliography publication__bibliography--venue">
+        
+          <cite class="publication__venue"><a class="publication__venue-link" href="https://doi.org/10.1093/jigpal/jzag015">Logic Journal of the IGPL</a></cite>
+        
+        
+        
+        
+        
+          <span>
+            vol. 34, no. 6
+          </span>
+        
+        
+        
+        
+          <span>article jzag015</span>
+        
+        
+        
+          <span>
+            Oxford University Press
+          </span>
+        
+        
+        
+        
+        
+        
+          <time datetime="2026-12">
+            2026-12
+          </time>
+        
+        
+        
+          <span>online <time datetime="2026-11-30">30 November 2026</time></span>
+        
+        
+      </p>
+      <p class="catalogue-compact-metadata">
+        <span>Murdoch J. Gabbay</span>
+        
+          <cite><a href="https://doi.org/10.1093/jigpal/jzag015">Logic Journal of the IGPL</a></cite>
+        
+      </p>
+      
+      
+
+      
+
+      
+
+      
+      
+      
+        <ul class="publication__links" aria-label="Copies and identifiers"><li>
+              <a href="https://arxiv.org/pdf/2512.21137" data-panel-primary>
+                Author PDF<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
+            </li>
+          
+          
+          
+          
+            <li>
+              <a href="https://doi.org/10.1093/jigpal/jzag015" title="DOI: 10.1093/jigpal/jzag015">
+                Publisher / DOI<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
+            </li>
+          
+          
+          
+            <li>
+              <a
+                href="gabbay_bib.html#gabbay:declarative-distributed-semitopologies"
+                aria-controls="publication-bibtex-dialog"
+                aria-haspopup="dialog"
+                data-bibtex-trigger
+                data-bibtex-key="gabbay:declarative-distributed-semitopologies"
+                data-bibtex-title="Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies"
+              >
+                BibTeX<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
+              <template data-bibtex-source>@article&#123;gabbay:declarative-distributed-semitopologies,
+  author = &#123;Murdoch J. Gabbay&#125;,
+  title = &#123;&#123;Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies&#125;&#125;,
+  journal = &#123;Logic Journal of the IGPL&#125;,
+  volume = &#123;34&#125;,
+  number = &#123;6&#125;,
+  eid = &#123;jzag015&#125;,
+  publisher = &#123;Oxford University Press&#125;,
+  year = &#123;2026&#125;,
+  month = dec,
+  note = &#123;Article jzag015&#125;,
+  doi = &#123;10.1093/jigpal/jzag015&#125;,
+  eprint = &#123;2512.21137&#125;,
+  archivePrefix = &#123;arXiv&#125;,
+  primaryClass = &#123;cs.LO&#125;,
+  url = &#123;https://doi.org/10.1093/jigpal/jzag015&#125;
+&#125;</template>
+            </li>
+          
+          
+          
+          
+            <li>
+              <a href="https://arxiv.org/abs/2512.21137">
+                Repository record<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
+            </li></ul>
+      
+
+    </div>
+  </article>
+</li>
+
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<li
+  class="publication-list__item"
+  data-publication-item
+  data-publication-replica="declarative-distributed-protocols"
   data-publication-id="consistent-histories"
   data-publication-date="2026-07-15"
   data-publication-year="2026"
@@ -28958,200 +29237,6 @@ I have a <a href="#food-intolerance">wheat intolerance</a>.</p>
   month = jul,
   doi = &#123;10.5281/zenodo.21074359&#125;,
   url = &#123;https://doi.org/10.5281/zenodo.21074359&#125;
-&#125;</template>
-            </li></ul>
-      
-
-    </div>
-  </article>
-</li>
-
-        
-          
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<li
-  class="publication-list__item"
-  data-publication-item
-  data-publication-replica="declarative-distributed-protocols"
-  data-publication-id="declarative-distributed-semitopologies"
-  data-publication-date="2025-12-24"
-  data-publication-year="2025"
-  data-publication-title="Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies"
-  data-publication-topic="Logic and proof theory"
-  data-publication-topics="Distributed algorithms|Modal logic|Three-valued logic|Semitopology|Formal verification"
-  data-publication-type="Preprint"
->
-  <article
-    class="publication"
-    data-clickable-panel
-    
-    id="publication-topic-declarative-distributed-protocols--declarative-distributed-semitopologies"
-  >
-    
-    <div class="entry-marker publication__marker">
-      
-        <span class="entry-marker__type publication__type">
-          <span class="sr-only">Publication type: </span>Preprint
-        </span>
-      
-      <span class="entry-marker__year publication__year" aria-hidden="true">2025</span>
-      
-        <span class="publication__code" data-publication-code="decdaa"><span class="sr-only">Paper code: </span>decdaa</span>
-      
-    </div>
-    <div class="publication__body">
-      <h5 class="publication__title"><cite>Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</cite></h5>
-
-      
-        <p class="publication__authors">Murdoch J. Gabbay</p>
-      
-
-      <p class="publication__bibliography publication__bibliography--venue">
-        
-          <cite class="publication__venue"><a class="publication__venue-link" href="https://arxiv.org/abs/2512.21137">arXiv</a></cite>
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-          <time datetime="2025-12-24">
-            24 December 2025
-          </time>
-        
-        
-        
-        
-          <span>latest revision <time datetime="2026-05-13">13 May 2026</time></span>
-        
-      </p>
-      <p class="catalogue-compact-metadata">
-        <span>Murdoch J. Gabbay</span>
-        
-      </p>
-      
-      
-
-      
-
-      
-
-      
-      
-      
-        <ul class="publication__links" aria-label="Copies and identifiers"><li>
-              <a href="https://arxiv.org/pdf/2512.21137" data-panel-primary>
-                Author PDF<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
-            </li>
-          
-          
-          
-          
-            <li>
-              <a href="https://arxiv.org/abs/2512.21137" title="DOI: 10.48550/arXiv.2512.21137">
-                arXiv<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
-            </li>
-          
-          
-          
-            <li>
-              <a
-                href="gabbay_bib.html#gabbay:declarative-distributed-semitopologies"
-                aria-controls="publication-bibtex-dialog"
-                aria-haspopup="dialog"
-                data-bibtex-trigger
-                data-bibtex-key="gabbay:declarative-distributed-semitopologies"
-                data-bibtex-title="Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies"
-              >
-                BibTeX<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
-              <template data-bibtex-source>@misc&#123;gabbay:declarative-distributed-semitopologies,
-  author = &#123;Murdoch J. Gabbay&#125;,
-  title = &#123;&#123;Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies&#125;&#125;,
-  howpublished = &#123;arXiv preprint arXiv:2512.21137&#125;,
-  year = &#123;2025&#125;,
-  month = dec,
-  doi = &#123;10.48550/arXiv.2512.21137&#125;,
-  eprint = &#123;2512.21137&#125;,
-  archivePrefix = &#123;arXiv&#125;,
-  primaryClass = &#123;cs.LO&#125;,
-  url = &#123;https://doi.org/10.48550/arXiv.2512.21137&#125;
 &#125;</template>
             </li></ul>
       
@@ -32867,6 +32952,225 @@ I have a <a href="#food-intolerance">wheat intolerance</a>.</p>
   class="publication-list__item"
   data-publication-item
   data-publication-replica="logic-and-proof-theory"
+  data-publication-id="declarative-distributed-semitopologies"
+  data-publication-date="2026-12"
+  data-publication-year="2026"
+  data-publication-title="Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies"
+  data-publication-topic="Logic and proof theory"
+  data-publication-topics="Distributed algorithms|Modal logic|Three-valued logic|Semitopology|Formal verification"
+  data-publication-type="Journal article"
+>
+  <article
+    class="publication"
+    data-clickable-panel
+    
+    id="publication-topic-logic-and-proof-theory--declarative-distributed-semitopologies"
+  >
+    
+    <div class="entry-marker publication__marker">
+      
+        <span class="entry-marker__type publication__type">
+          <span class="sr-only">Publication type: </span>Journal article
+        </span>
+      
+      <span class="entry-marker__year publication__year" aria-hidden="true">2026</span>
+      
+        <span class="publication__code" data-publication-code="decdaa"><span class="sr-only">Paper code: </span>decdaa</span>
+      
+    </div>
+    <div class="publication__body">
+      <h5 class="publication__title"><cite>Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</cite></h5>
+
+      
+        <p class="publication__authors">Murdoch J. Gabbay</p>
+      
+
+      <p class="publication__bibliography publication__bibliography--venue">
+        
+          <cite class="publication__venue"><a class="publication__venue-link" href="https://doi.org/10.1093/jigpal/jzag015">Logic Journal of the IGPL</a></cite>
+        
+        
+        
+        
+        
+          <span>
+            vol. 34, no. 6
+          </span>
+        
+        
+        
+        
+          <span>article jzag015</span>
+        
+        
+        
+          <span>
+            Oxford University Press
+          </span>
+        
+        
+        
+        
+        
+        
+          <time datetime="2026-12">
+            2026-12
+          </time>
+        
+        
+        
+          <span>online <time datetime="2026-11-30">30 November 2026</time></span>
+        
+        
+      </p>
+      <p class="catalogue-compact-metadata">
+        <span>Murdoch J. Gabbay</span>
+        
+          <cite><a href="https://doi.org/10.1093/jigpal/jzag015">Logic Journal of the IGPL</a></cite>
+        
+      </p>
+      
+      
+
+      
+
+      
+
+      
+      
+      
+        <ul class="publication__links" aria-label="Copies and identifiers"><li>
+              <a href="https://arxiv.org/pdf/2512.21137" data-panel-primary>
+                Author PDF<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
+            </li>
+          
+          
+          
+          
+            <li>
+              <a href="https://doi.org/10.1093/jigpal/jzag015" title="DOI: 10.1093/jigpal/jzag015">
+                Publisher / DOI<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
+            </li>
+          
+          
+          
+            <li>
+              <a
+                href="gabbay_bib.html#gabbay:declarative-distributed-semitopologies"
+                aria-controls="publication-bibtex-dialog"
+                aria-haspopup="dialog"
+                data-bibtex-trigger
+                data-bibtex-key="gabbay:declarative-distributed-semitopologies"
+                data-bibtex-title="Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies"
+              >
+                BibTeX<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
+              <template data-bibtex-source>@article&#123;gabbay:declarative-distributed-semitopologies,
+  author = &#123;Murdoch J. Gabbay&#125;,
+  title = &#123;&#123;Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies&#125;&#125;,
+  journal = &#123;Logic Journal of the IGPL&#125;,
+  volume = &#123;34&#125;,
+  number = &#123;6&#125;,
+  eid = &#123;jzag015&#125;,
+  publisher = &#123;Oxford University Press&#125;,
+  year = &#123;2026&#125;,
+  month = dec,
+  note = &#123;Article jzag015&#125;,
+  doi = &#123;10.1093/jigpal/jzag015&#125;,
+  eprint = &#123;2512.21137&#125;,
+  archivePrefix = &#123;arXiv&#125;,
+  primaryClass = &#123;cs.LO&#125;,
+  url = &#123;https://doi.org/10.1093/jigpal/jzag015&#125;
+&#125;</template>
+            </li>
+          
+          
+          
+          
+            <li>
+              <a href="https://arxiv.org/abs/2512.21137">
+                Repository record<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
+            </li></ul>
+      
+
+    </div>
+  </article>
+</li>
+
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<li
+  class="publication-list__item"
+  data-publication-item
+  data-publication-replica="logic-and-proof-theory"
   data-publication-id="cryptographic-certificates-ai"
   data-publication-date="2026-06-22"
   data-publication-year="2026"
@@ -32981,200 +33285,6 @@ I have a <a href="#food-intolerance">wheat intolerance</a>.</p>
   archivePrefix = &#123;arXiv&#125;,
   primaryClass = &#123;cs.CR&#125;,
   url = &#123;https://doi.org/10.48550/arXiv.2606.23768&#125;
-&#125;</template>
-            </li></ul>
-      
-
-    </div>
-  </article>
-</li>
-
-        
-          
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<li
-  class="publication-list__item"
-  data-publication-item
-  data-publication-replica="logic-and-proof-theory"
-  data-publication-id="declarative-distributed-semitopologies"
-  data-publication-date="2025-12-24"
-  data-publication-year="2025"
-  data-publication-title="Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies"
-  data-publication-topic="Logic and proof theory"
-  data-publication-topics="Distributed algorithms|Modal logic|Three-valued logic|Semitopology|Formal verification"
-  data-publication-type="Preprint"
->
-  <article
-    class="publication"
-    data-clickable-panel
-    
-    id="publication-topic-logic-and-proof-theory--declarative-distributed-semitopologies"
-  >
-    
-    <div class="entry-marker publication__marker">
-      
-        <span class="entry-marker__type publication__type">
-          <span class="sr-only">Publication type: </span>Preprint
-        </span>
-      
-      <span class="entry-marker__year publication__year" aria-hidden="true">2025</span>
-      
-        <span class="publication__code" data-publication-code="decdaa"><span class="sr-only">Paper code: </span>decdaa</span>
-      
-    </div>
-    <div class="publication__body">
-      <h5 class="publication__title"><cite>Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</cite></h5>
-
-      
-        <p class="publication__authors">Murdoch J. Gabbay</p>
-      
-
-      <p class="publication__bibliography publication__bibliography--venue">
-        
-          <cite class="publication__venue"><a class="publication__venue-link" href="https://arxiv.org/abs/2512.21137">arXiv</a></cite>
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-          <time datetime="2025-12-24">
-            24 December 2025
-          </time>
-        
-        
-        
-        
-          <span>latest revision <time datetime="2026-05-13">13 May 2026</time></span>
-        
-      </p>
-      <p class="catalogue-compact-metadata">
-        <span>Murdoch J. Gabbay</span>
-        
-      </p>
-      
-      
-
-      
-
-      
-
-      
-      
-      
-        <ul class="publication__links" aria-label="Copies and identifiers"><li>
-              <a href="https://arxiv.org/pdf/2512.21137" data-panel-primary>
-                Author PDF<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
-            </li>
-          
-          
-          
-          
-            <li>
-              <a href="https://arxiv.org/abs/2512.21137" title="DOI: 10.48550/arXiv.2512.21137">
-                arXiv<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
-            </li>
-          
-          
-          
-            <li>
-              <a
-                href="gabbay_bib.html#gabbay:declarative-distributed-semitopologies"
-                aria-controls="publication-bibtex-dialog"
-                aria-haspopup="dialog"
-                data-bibtex-trigger
-                data-bibtex-key="gabbay:declarative-distributed-semitopologies"
-                data-bibtex-title="Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies"
-              >
-                BibTeX<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
-              <template data-bibtex-source>@misc&#123;gabbay:declarative-distributed-semitopologies,
-  author = &#123;Murdoch J. Gabbay&#125;,
-  title = &#123;&#123;Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies&#125;&#125;,
-  howpublished = &#123;arXiv preprint arXiv:2512.21137&#125;,
-  year = &#123;2025&#125;,
-  month = dec,
-  doi = &#123;10.48550/arXiv.2512.21137&#125;,
-  eprint = &#123;2512.21137&#125;,
-  archivePrefix = &#123;arXiv&#125;,
-  primaryClass = &#123;cs.LO&#125;,
-  url = &#123;https://doi.org/10.48550/arXiv.2512.21137&#125;
 &#125;</template>
             </li></ul>
       
@@ -51170,6 +51280,225 @@ I have a <a href="#food-intolerance">wheat intolerance</a>.</p>
   class="publication-list__item"
   data-publication-item
   data-publication-replica="semantics-and-duality"
+  data-publication-id="declarative-distributed-semitopologies"
+  data-publication-date="2026-12"
+  data-publication-year="2026"
+  data-publication-title="Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies"
+  data-publication-topic="Logic and proof theory"
+  data-publication-topics="Distributed algorithms|Modal logic|Three-valued logic|Semitopology|Formal verification"
+  data-publication-type="Journal article"
+>
+  <article
+    class="publication"
+    data-clickable-panel
+    
+    id="publication-topic-semantics-and-duality--declarative-distributed-semitopologies"
+  >
+    
+    <div class="entry-marker publication__marker">
+      
+        <span class="entry-marker__type publication__type">
+          <span class="sr-only">Publication type: </span>Journal article
+        </span>
+      
+      <span class="entry-marker__year publication__year" aria-hidden="true">2026</span>
+      
+        <span class="publication__code" data-publication-code="decdaa"><span class="sr-only">Paper code: </span>decdaa</span>
+      
+    </div>
+    <div class="publication__body">
+      <h5 class="publication__title"><cite>Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</cite></h5>
+
+      
+        <p class="publication__authors">Murdoch J. Gabbay</p>
+      
+
+      <p class="publication__bibliography publication__bibliography--venue">
+        
+          <cite class="publication__venue"><a class="publication__venue-link" href="https://doi.org/10.1093/jigpal/jzag015">Logic Journal of the IGPL</a></cite>
+        
+        
+        
+        
+        
+          <span>
+            vol. 34, no. 6
+          </span>
+        
+        
+        
+        
+          <span>article jzag015</span>
+        
+        
+        
+          <span>
+            Oxford University Press
+          </span>
+        
+        
+        
+        
+        
+        
+          <time datetime="2026-12">
+            2026-12
+          </time>
+        
+        
+        
+          <span>online <time datetime="2026-11-30">30 November 2026</time></span>
+        
+        
+      </p>
+      <p class="catalogue-compact-metadata">
+        <span>Murdoch J. Gabbay</span>
+        
+          <cite><a href="https://doi.org/10.1093/jigpal/jzag015">Logic Journal of the IGPL</a></cite>
+        
+      </p>
+      
+      
+
+      
+
+      
+
+      
+      
+      
+        <ul class="publication__links" aria-label="Copies and identifiers"><li>
+              <a href="https://arxiv.org/pdf/2512.21137" data-panel-primary>
+                Author PDF<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
+            </li>
+          
+          
+          
+          
+            <li>
+              <a href="https://doi.org/10.1093/jigpal/jzag015" title="DOI: 10.1093/jigpal/jzag015">
+                Publisher / DOI<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
+            </li>
+          
+          
+          
+            <li>
+              <a
+                href="gabbay_bib.html#gabbay:declarative-distributed-semitopologies"
+                aria-controls="publication-bibtex-dialog"
+                aria-haspopup="dialog"
+                data-bibtex-trigger
+                data-bibtex-key="gabbay:declarative-distributed-semitopologies"
+                data-bibtex-title="Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies"
+              >
+                BibTeX<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
+              <template data-bibtex-source>@article&#123;gabbay:declarative-distributed-semitopologies,
+  author = &#123;Murdoch J. Gabbay&#125;,
+  title = &#123;&#123;Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies&#125;&#125;,
+  journal = &#123;Logic Journal of the IGPL&#125;,
+  volume = &#123;34&#125;,
+  number = &#123;6&#125;,
+  eid = &#123;jzag015&#125;,
+  publisher = &#123;Oxford University Press&#125;,
+  year = &#123;2026&#125;,
+  month = dec,
+  note = &#123;Article jzag015&#125;,
+  doi = &#123;10.1093/jigpal/jzag015&#125;,
+  eprint = &#123;2512.21137&#125;,
+  archivePrefix = &#123;arXiv&#125;,
+  primaryClass = &#123;cs.LO&#125;,
+  url = &#123;https://doi.org/10.1093/jigpal/jzag015&#125;
+&#125;</template>
+            </li>
+          
+          
+          
+          
+            <li>
+              <a href="https://arxiv.org/abs/2512.21137">
+                Repository record<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
+            </li></ul>
+      
+
+    </div>
+  </article>
+</li>
+
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<li
+  class="publication-list__item"
+  data-publication-item
+  data-publication-replica="semantics-and-duality"
   data-publication-id="cryptoeconomics-in-space"
   data-publication-date="2026-05"
   data-publication-year="2026"
@@ -51525,200 +51854,6 @@ I have a <a href="#food-intolerance">wheat intolerance</a>.</p>
   archivePrefix = &#123;arXiv&#125;,
   primaryClass = &#123;cs.LO&#125;,
   url = &#123;https://doi.org/10.1017/S096012952510042X&#125;
-&#125;</template>
-            </li></ul>
-      
-
-    </div>
-  </article>
-</li>
-
-        
-          
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<li
-  class="publication-list__item"
-  data-publication-item
-  data-publication-replica="semantics-and-duality"
-  data-publication-id="declarative-distributed-semitopologies"
-  data-publication-date="2025-12-24"
-  data-publication-year="2025"
-  data-publication-title="Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies"
-  data-publication-topic="Logic and proof theory"
-  data-publication-topics="Distributed algorithms|Modal logic|Three-valued logic|Semitopology|Formal verification"
-  data-publication-type="Preprint"
->
-  <article
-    class="publication"
-    data-clickable-panel
-    
-    id="publication-topic-semantics-and-duality--declarative-distributed-semitopologies"
-  >
-    
-    <div class="entry-marker publication__marker">
-      
-        <span class="entry-marker__type publication__type">
-          <span class="sr-only">Publication type: </span>Preprint
-        </span>
-      
-      <span class="entry-marker__year publication__year" aria-hidden="true">2025</span>
-      
-        <span class="publication__code" data-publication-code="decdaa"><span class="sr-only">Paper code: </span>decdaa</span>
-      
-    </div>
-    <div class="publication__body">
-      <h5 class="publication__title"><cite>Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</cite></h5>
-
-      
-        <p class="publication__authors">Murdoch J. Gabbay</p>
-      
-
-      <p class="publication__bibliography publication__bibliography--venue">
-        
-          <cite class="publication__venue"><a class="publication__venue-link" href="https://arxiv.org/abs/2512.21137">arXiv</a></cite>
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-          <time datetime="2025-12-24">
-            24 December 2025
-          </time>
-        
-        
-        
-        
-          <span>latest revision <time datetime="2026-05-13">13 May 2026</time></span>
-        
-      </p>
-      <p class="catalogue-compact-metadata">
-        <span>Murdoch J. Gabbay</span>
-        
-      </p>
-      
-      
-
-      
-
-      
-
-      
-      
-      
-        <ul class="publication__links" aria-label="Copies and identifiers"><li>
-              <a href="https://arxiv.org/pdf/2512.21137" data-panel-primary>
-                Author PDF<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
-            </li>
-          
-          
-          
-          
-            <li>
-              <a href="https://arxiv.org/abs/2512.21137" title="DOI: 10.48550/arXiv.2512.21137">
-                arXiv<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
-            </li>
-          
-          
-          
-            <li>
-              <a
-                href="gabbay_bib.html#gabbay:declarative-distributed-semitopologies"
-                aria-controls="publication-bibtex-dialog"
-                aria-haspopup="dialog"
-                data-bibtex-trigger
-                data-bibtex-key="gabbay:declarative-distributed-semitopologies"
-                data-bibtex-title="Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies"
-              >
-                BibTeX<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
-              <template data-bibtex-source>@misc&#123;gabbay:declarative-distributed-semitopologies,
-  author = &#123;Murdoch J. Gabbay&#125;,
-  title = &#123;&#123;Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies&#125;&#125;,
-  howpublished = &#123;arXiv preprint arXiv:2512.21137&#125;,
-  year = &#123;2025&#125;,
-  month = dec,
-  doi = &#123;10.48550/arXiv.2512.21137&#125;,
-  eprint = &#123;2512.21137&#125;,
-  archivePrefix = &#123;arXiv&#125;,
-  primaryClass = &#123;cs.LO&#125;,
-  url = &#123;https://doi.org/10.48550/arXiv.2512.21137&#125;
 &#125;</template>
             </li></ul>
       
@@ -56324,6 +56459,225 @@ I have a <a href="#food-intolerance">wheat intolerance</a>.</p>
   class="publication-list__item"
   data-publication-item
   data-publication-replica="semitopology-and-semiframes"
+  data-publication-id="declarative-distributed-semitopologies"
+  data-publication-date="2026-12"
+  data-publication-year="2026"
+  data-publication-title="Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies"
+  data-publication-topic="Logic and proof theory"
+  data-publication-topics="Distributed algorithms|Modal logic|Three-valued logic|Semitopology|Formal verification"
+  data-publication-type="Journal article"
+>
+  <article
+    class="publication"
+    data-clickable-panel
+    
+    id="publication-topic-semitopology-and-semiframes--declarative-distributed-semitopologies"
+  >
+    
+    <div class="entry-marker publication__marker">
+      
+        <span class="entry-marker__type publication__type">
+          <span class="sr-only">Publication type: </span>Journal article
+        </span>
+      
+      <span class="entry-marker__year publication__year" aria-hidden="true">2026</span>
+      
+        <span class="publication__code" data-publication-code="decdaa"><span class="sr-only">Paper code: </span>decdaa</span>
+      
+    </div>
+    <div class="publication__body">
+      <h5 class="publication__title"><cite>Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</cite></h5>
+
+      
+        <p class="publication__authors">Murdoch J. Gabbay</p>
+      
+
+      <p class="publication__bibliography publication__bibliography--venue">
+        
+          <cite class="publication__venue"><a class="publication__venue-link" href="https://doi.org/10.1093/jigpal/jzag015">Logic Journal of the IGPL</a></cite>
+        
+        
+        
+        
+        
+          <span>
+            vol. 34, no. 6
+          </span>
+        
+        
+        
+        
+          <span>article jzag015</span>
+        
+        
+        
+          <span>
+            Oxford University Press
+          </span>
+        
+        
+        
+        
+        
+        
+          <time datetime="2026-12">
+            2026-12
+          </time>
+        
+        
+        
+          <span>online <time datetime="2026-11-30">30 November 2026</time></span>
+        
+        
+      </p>
+      <p class="catalogue-compact-metadata">
+        <span>Murdoch J. Gabbay</span>
+        
+          <cite><a href="https://doi.org/10.1093/jigpal/jzag015">Logic Journal of the IGPL</a></cite>
+        
+      </p>
+      
+      
+
+      
+
+      
+
+      
+      
+      
+        <ul class="publication__links" aria-label="Copies and identifiers"><li>
+              <a href="https://arxiv.org/pdf/2512.21137" data-panel-primary>
+                Author PDF<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
+            </li>
+          
+          
+          
+          
+            <li>
+              <a href="https://doi.org/10.1093/jigpal/jzag015" title="DOI: 10.1093/jigpal/jzag015">
+                Publisher / DOI<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
+            </li>
+          
+          
+          
+            <li>
+              <a
+                href="gabbay_bib.html#gabbay:declarative-distributed-semitopologies"
+                aria-controls="publication-bibtex-dialog"
+                aria-haspopup="dialog"
+                data-bibtex-trigger
+                data-bibtex-key="gabbay:declarative-distributed-semitopologies"
+                data-bibtex-title="Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies"
+              >
+                BibTeX<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
+              <template data-bibtex-source>@article&#123;gabbay:declarative-distributed-semitopologies,
+  author = &#123;Murdoch J. Gabbay&#125;,
+  title = &#123;&#123;Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies&#125;&#125;,
+  journal = &#123;Logic Journal of the IGPL&#125;,
+  volume = &#123;34&#125;,
+  number = &#123;6&#125;,
+  eid = &#123;jzag015&#125;,
+  publisher = &#123;Oxford University Press&#125;,
+  year = &#123;2026&#125;,
+  month = dec,
+  note = &#123;Article jzag015&#125;,
+  doi = &#123;10.1093/jigpal/jzag015&#125;,
+  eprint = &#123;2512.21137&#125;,
+  archivePrefix = &#123;arXiv&#125;,
+  primaryClass = &#123;cs.LO&#125;,
+  url = &#123;https://doi.org/10.1093/jigpal/jzag015&#125;
+&#125;</template>
+            </li>
+          
+          
+          
+          
+            <li>
+              <a href="https://arxiv.org/abs/2512.21137">
+                Repository record<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
+            </li></ul>
+      
+
+    </div>
+  </article>
+</li>
+
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<li
+  class="publication-list__item"
+  data-publication-item
+  data-publication-replica="semitopology-and-semiframes"
   data-publication-id="cryptoeconomics-in-space"
   data-publication-date="2026-05"
   data-publication-year="2026"
@@ -56679,200 +57033,6 @@ I have a <a href="#food-intolerance">wheat intolerance</a>.</p>
   archivePrefix = &#123;arXiv&#125;,
   primaryClass = &#123;cs.LO&#125;,
   url = &#123;https://doi.org/10.1017/S096012952510042X&#125;
-&#125;</template>
-            </li></ul>
-      
-
-    </div>
-  </article>
-</li>
-
-        
-          
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<li
-  class="publication-list__item"
-  data-publication-item
-  data-publication-replica="semitopology-and-semiframes"
-  data-publication-id="declarative-distributed-semitopologies"
-  data-publication-date="2025-12-24"
-  data-publication-year="2025"
-  data-publication-title="Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies"
-  data-publication-topic="Logic and proof theory"
-  data-publication-topics="Distributed algorithms|Modal logic|Three-valued logic|Semitopology|Formal verification"
-  data-publication-type="Preprint"
->
-  <article
-    class="publication"
-    data-clickable-panel
-    
-    id="publication-topic-semitopology-and-semiframes--declarative-distributed-semitopologies"
-  >
-    
-    <div class="entry-marker publication__marker">
-      
-        <span class="entry-marker__type publication__type">
-          <span class="sr-only">Publication type: </span>Preprint
-        </span>
-      
-      <span class="entry-marker__year publication__year" aria-hidden="true">2025</span>
-      
-        <span class="publication__code" data-publication-code="decdaa"><span class="sr-only">Paper code: </span>decdaa</span>
-      
-    </div>
-    <div class="publication__body">
-      <h5 class="publication__title"><cite>Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</cite></h5>
-
-      
-        <p class="publication__authors">Murdoch J. Gabbay</p>
-      
-
-      <p class="publication__bibliography publication__bibliography--venue">
-        
-          <cite class="publication__venue"><a class="publication__venue-link" href="https://arxiv.org/abs/2512.21137">arXiv</a></cite>
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-          <time datetime="2025-12-24">
-            24 December 2025
-          </time>
-        
-        
-        
-        
-          <span>latest revision <time datetime="2026-05-13">13 May 2026</time></span>
-        
-      </p>
-      <p class="catalogue-compact-metadata">
-        <span>Murdoch J. Gabbay</span>
-        
-      </p>
-      
-      
-
-      
-
-      
-
-      
-      
-      
-        <ul class="publication__links" aria-label="Copies and identifiers"><li>
-              <a href="https://arxiv.org/pdf/2512.21137" data-panel-primary>
-                Author PDF<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
-            </li>
-          
-          
-          
-          
-            <li>
-              <a href="https://arxiv.org/abs/2512.21137" title="DOI: 10.48550/arXiv.2512.21137">
-                arXiv<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
-            </li>
-          
-          
-          
-            <li>
-              <a
-                href="gabbay_bib.html#gabbay:declarative-distributed-semitopologies"
-                aria-controls="publication-bibtex-dialog"
-                aria-haspopup="dialog"
-                data-bibtex-trigger
-                data-bibtex-key="gabbay:declarative-distributed-semitopologies"
-                data-bibtex-title="Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies"
-              >
-                BibTeX<span class="sr-only"> for Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies</span></a>
-              <template data-bibtex-source>@misc&#123;gabbay:declarative-distributed-semitopologies,
-  author = &#123;Murdoch J. Gabbay&#125;,
-  title = &#123;&#123;Declarative distributed algorithms as axiomatic theories in three-valued modal logic over semitopologies&#125;&#125;,
-  howpublished = &#123;arXiv preprint arXiv:2512.21137&#125;,
-  year = &#123;2025&#125;,
-  month = dec,
-  doi = &#123;10.48550/arXiv.2512.21137&#125;,
-  eprint = &#123;2512.21137&#125;,
-  archivePrefix = &#123;arXiv&#125;,
-  primaryClass = &#123;cs.LO&#125;,
-  url = &#123;https://doi.org/10.48550/arXiv.2512.21137&#125;
 &#125;</template>
             </li></ul>
       
