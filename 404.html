@@ -37,6 +37,29 @@
 
 <p><a href="/index.html">Visit the homepage</a> to find papers, talks and other writing.</p>
 
+<p>If you followed a paper link, you can also <a href="/index.html?pubs=full#publications">browse the full publications catalogue</a>.</p>
+
+<script id="recover-paper-link">
+(async function recoverPaperLink() {
+  const url = new URL(window.location.href);
+  const papers = "/papers/";
+  if (!["http:", "https:"].includes(url.protocol) || !url.pathname.startsWith(papers)) return;
+
+  const match = /^([a-z0-9_-]+\.pdf)(?:%3e|>)/i.exec(url.pathname.slice(papers.length));
+  if (!match) return;
+
+  url.pathname = papers + match[1];
+  try {
+    const response = await fetch(url, { method: "HEAD", redirect: "error" });
+    const type = (response.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+    if (response.ok && type === "application/pdf") window.location.replace(url.href);
+  } catch {
+    // The catalogue link remains available when the PDF cannot be confirmed.
+  }
+})();
+</script>
+
+
 </main>
 
 <footer class="page-footer">
