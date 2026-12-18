@@ -155,7 +155,29 @@
     event.stopPropagation();
   });
 
+  let activeHighlight = null;
+
+  const highlightDestination = (target) => {
+    // A short paper code can point at an invisible alias inside the row.
+    const entry = target?.closest(".publication, .publication__related-version, .publication-reference, .talk-entry");
+    activeHighlight?.remove();
+    activeHighlight = null;
+    if (!entry) return;
+
+    // A new decoration starts the CSS fade from full strength, including on repeat clicks.
+    const highlight = document.createElement("span");
+    highlight.className = "catalogue-destination";
+    highlight.setAttribute("aria-hidden", "true");
+    highlight.addEventListener("animationend", () => {
+      highlight.remove();
+      if (activeHighlight === highlight) activeHighlight = null;
+    }, { once: true });
+    activeHighlight = highlight;
+    entry.append(highlight);
+  };
+
   const revealTarget = (target) => {
+    highlightDestination(target);
     const section = target?.closest?.("[data-section]");
     const disclosure = section && sections.get(section.id);
     if (!disclosure) return null;
@@ -180,6 +202,7 @@
       }
       return;
     }
+    highlightDestination(null);
     const parameters = new URLSearchParams(window.location.search);
     const requested = parameters.get("pubs") === "full" ? "publications"
       : parameters.get("talks") === "full" ? "talks" : "";

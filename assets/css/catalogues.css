@@ -171,8 +171,37 @@
   --catalogue-highlight: #ebe8ef;
 }
 
-/* Every catalogue view uses these list/record classes, including the
-   server-rendered overlapping topic groups. Parity follows the current DOM
+/* Selected papers and topic indexes link to the full catalogue entries. */
+.publication-reference {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.publication-reference > a {
+  scroll-margin-top: 6rem;
+  overflow-wrap: anywhere;
+}
+
+.publication-reference__metadata {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.75em;
+  color: var(--ink);
+  font-size: 0.88em;
+}
+
+.publication-reference__metadata [data-publication-code] {
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+
+.publication-reference__version {
+  display: block;
+  font-size: 0.88em;
+}
+
+/* Full catalogue rows and talk topic groups follow the current DOM
    order automatically when the existing controllers regroup the records.
    The article owns its padding, stripe and highlight so the entire row paints
    together, including the space to the right of its text. */
@@ -254,6 +283,10 @@
    detailed metadata and author prose remain available in Normal and print.
    Keep the 1em title size as a component fallback if final UI CSS is unavailable. */
 @media screen {
+  [data-catalogue-density="compact"] .publication-reference {
+    padding-block: 0.35rem;
+  }
+
   [data-catalogue-density="compact"] :is(.publication__title, .talk-entry__title) {
     font-size: 1em;
   }

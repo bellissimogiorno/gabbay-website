@@ -1,3 +1,107 @@
+/* The banner spans the introduction; the three tiles share its edges. */
+.hero__introduction {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(0.85rem, 1.6vw, 1.25rem);
+  padding-block: 1.25rem clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.hero__introduction > :is(.hero__lede, .hero__biography, .recent-publications) {
+  min-width: 0;
+  align-self: stretch;
+  margin: 0;
+  padding: clamp(1rem, 1.55vw, 1.4rem);
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  overflow-wrap: break-word;
+}
+
+.hero__introduction .hero__lede,
+.hero__introduction .hero__biography > p {
+  font-size: clamp(1.05rem, 0.98rem + 0.28vw, 1.17rem);
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+}
+
+.hero__introduction .hero__biography > p,
+.hero__introduction .hero__biography a[href] {
+  font-weight: 400;
+}
+
+.recent-publications {
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.recent-publications h2 {
+  margin: 0 0 0.85rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.recent-publications ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.8rem 1.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.recent-publications li {
+  display: grid;
+  align-content: start;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.recent-publication-date,
+.recent-work-type {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.recent-publication-date {
+  font-variant-numeric: tabular-nums;
+}
+
+@media screen and (min-width: 44rem) {
+  .hero__introduction {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero__introduction > .recent-publications {
+    grid-column: 1 / -1;
+  }
+
+  .recent-publications ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (min-width: 68rem) {
+  .hero__introduction {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+
+  .hero__introduction > .recent-publications {
+    grid-column: auto;
+  }
+
+  .recent-publications ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media print {
+  .hero__introduction > :is(.hero__lede, .hero__biography, .recent-publications) {
+    padding: 0;
+    border: 0;
+    break-inside: avoid;
+  }
+}
+
 /* Homepage disclosures. The unenhanced source remains fully readable. */
 .site-section[data-section-collapsible] .section-heading {
   margin-bottom: 0;
@@ -145,5 +249,56 @@
 
   .viewport-collapse-hint {
     display: none !important;
+  }
+}
+
+/* Keep the temporary decoration out of the print layout. */
+.catalogue-destination {
+  display: none;
+}
+
+@media screen {
+  .publication-reference,
+  .publication__related-version {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .catalogue-destination,
+  .no-js :is(
+    .publication:target, .talk-entry:target, .publication__related-version:target,
+    .publication:has(> [data-publication-alias]:target),
+    .talk-entry:has(> [data-talk-alias]:target),
+    .publication-reference:has(> a:target)
+  )::after {
+    content: "";
+    display: block;
+    position: absolute;
+    inset: 0;
+    /* Paint above the row's background and behind its text and links. */
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--catalogue-highlight-tint, rgb(85 168 127 / 28%));
+    forced-color-adjust: none;
+    pointer-events: none;
+    animation: fade-catalogue-destination var(--catalogue-highlight-timing, 4s) linear forwards;
+  }
+
+  @keyframes fade-catalogue-destination {
+    0%, 15% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+}
+
+@media screen and (forced-colors: active) {
+  :root {
+    --catalogue-highlight-tint: color-mix(in srgb, Highlight 28%, transparent);
+  }
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+  :root {
+    /* Hold for the same four seconds, then clear the cue in a single step. */
+    --catalogue-highlight-timing: 0s 4s;
   }
 }

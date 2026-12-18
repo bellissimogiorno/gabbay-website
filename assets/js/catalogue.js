@@ -28,7 +28,7 @@
     const datePanel = viewPanels.find((panel) => panel.dataset[dataName("ViewPanel")] === "date");
     const topicPanel = viewPanels.find((panel) => panel.dataset[dataName("ViewPanel")] === "topic");
     const sharedTopics = Boolean(topicPanel?.hasAttribute(topicMarker));
-    // Repeated topic cards have namespaced anchors. Counts and sortable nodes
+    // Topic listings have namespaced anchors. Counts and sortable nodes
     // always come from the canonical date listing, never from cross-listings.
     const canonicalPanel = sharedTopics ? datePanel : fullPanel;
     const catalogueItems = canonicalPanel
@@ -349,7 +349,7 @@
       const target = viewPanels.find((panel) => panel.dataset[dataName("ViewPanel")] === view);
       if (!target) return false;
       // The shared-topic listing is rendered on the server and has its own
-      // namespaced cards. Keep its native details and open states intact.
+      // namespaced anchors. Keep its native details and open states intact.
       if (sharedTopics && view === "topic") return true;
       if (renderedView === view && target.querySelectorAll(selector("item")).length === catalogueItems.length) {
         return true;

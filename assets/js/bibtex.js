@@ -127,7 +127,6 @@
   const openDialog = (trigger) => {
     if (typeof dialog.showModal !== "function") return false;
 
-    // Selected and topic cards use the citation in the complete catalogue.
     const source = trigger.parentElement?.querySelector("[data-bibtex-source]") ||
       document.getElementById(`bibtex-source-${trigger.dataset.bibtexKey}`);
     const bibtex = source?.content?.textContent?.trim();
