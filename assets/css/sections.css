@@ -259,6 +259,7 @@
 
 @media screen {
   .publication-reference,
+  .talk-reference,
   .publication__related-version {
     position: relative;
     isolation: isolate;
@@ -269,7 +270,8 @@
     .publication:target, .talk-entry:target, .publication__related-version:target,
     .publication:has(> [data-publication-alias]:target),
     .talk-entry:has(> [data-talk-alias]:target),
-    .publication-reference:has(> a:target)
+    .publication-reference:has(> a:target),
+    .talk-reference:has(> a:target)
   )::after {
     content: "";
     display: block;

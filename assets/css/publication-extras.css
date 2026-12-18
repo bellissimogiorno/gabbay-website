@@ -1,0 +1,123 @@
+.publication-coauthors > summary,
+.publication__talks > summary {
+  width: fit-content;
+  max-width: 100%;
+}
+
+/* Keep the profile links and the disclosure together when sections.js
+   moves the introduction below the collapsible Publications heading. */
+.section-heading__introduction.publication-introduction,
+.publication-introduction .publication-coauthors {
+  max-width: none;
+}
+
+.publication-introduction > p {
+  margin: 0;
+  text-wrap: balance;
+}
+
+.publication-coauthors > summary {
+  min-height: 2em;
+  text-wrap: balance;
+}
+
+.publication-coauthors__control {
+  white-space: nowrap;
+  color: var(--accent-dark);
+}
+
+.publication-coauthors__label {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 60%, transparent);
+  text-underline-offset: 0.16em;
+}
+
+/* Use the shared disclosure bars, keeping them next to the final word. */
+.publication-coauthors__control .disclosure-indicator {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  width: 0.77em;
+  height: 0.77em;
+  margin: -0.12em 0.12em 0 0.32em;
+}
+
+.publication-coauthors[open] .disclosure-indicator::after {
+  transform: rotate(0deg);
+}
+
+.publication-coauthors > ul {
+  margin: 0.65rem 0 0;
+  padding: 0.8rem 0 0;
+  border-top: 1px solid var(--rule);
+  list-style: none;
+  columns: 16rem 3;
+  column-gap: 1.75rem;
+  font-size: 0.96em;
+}
+
+.publication-coauthors li {
+  break-inside: avoid;
+  overflow-wrap: anywhere;
+}
+
+.publication-coauthors li a {
+  display: inline-block;
+  padding-block: 0.18em;
+}
+
+@media (pointer: coarse) {
+  .publication-coauthors > summary {
+    min-height: 44px;
+  }
+
+  .publication-coauthors li a {
+    padding-block: 0.4em;
+  }
+}
+
+@media print {
+  .publication-coauthors__control .disclosure-indicator {
+    display: none;
+  }
+}
+
+.publication__talks {
+  color: var(--ink-soft);
+}
+
+.publication__talks > ul {
+  padding: 0;
+  margin: 0 0 0.5rem;
+  list-style: none;
+}
+
+.publication__talks li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25em 0.7em;
+  align-items: baseline;
+  overflow-wrap: anywhere;
+}
+
+.publication__talks li + li {
+  margin-top: 0.65em;
+}
+
+@media screen {
+  [data-catalogue-density="compact"] .publication__talks:not([open]) {
+    display: inline-block;
+    margin-inline-start: 0.5rem;
+  }
+
+  [data-catalogue-density="compact"] .publication__talks > summary {
+    min-height: 2rem;
+  }
+}
+
+@media print {
+  .publication__talks {
+    display: none;
+  }
+}

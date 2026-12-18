@@ -157,8 +157,9 @@
   };
 
   const downloadFilename = () => {
-    const citationKey = activeTrigger?.dataset.bibtexKey?.trim() || "citation";
-    const safeStem = citationKey
+    // The BibTeX entry keeps its full author:tag key. Only the file uses the tag.
+    const key = activeTrigger?.dataset.bibtexKey || "";
+    const safeStem = key.slice(key.lastIndexOf(":") + 1)
       .replace(/[^A-Za-z0-9._-]+/g, "-")
       .replace(/^[.-]+|[.-]+$/g, "") || "citation";
     return `${safeStem}.bib`;

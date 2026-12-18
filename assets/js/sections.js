@@ -4,6 +4,11 @@
   // Keep the source page fully readable without JavaScript. Enhance headings
   // only after all of the elements needed for a section have been found.
   const sections = new Map();
+  const topicSelector = "details[data-publication-topic], details[data-talk-topic]";
+  const updateShortcut = (control, open) => {
+    if (open) control.setAttribute("aria-keyshortcuts", "Escape");
+    else control.removeAttribute("aria-keyshortcuts");
+  };
   let collapseHint = null;
   let hintHeading = null;
   let hintTimer = 0;
@@ -23,7 +28,7 @@
     if (focused === disclosure.button || focused === disclosure.button.parentElement) return focused;
     const topic = focused?.parentElement;
     if (focused?.tagName === "SUMMARY" && topic?.open &&
-        topic.matches("[data-publication-topic], [data-talk-topic]")) return focused;
+        topic.matches(topicSelector)) return focused;
     return null;
   };
 
@@ -92,7 +97,6 @@
     button.type = "button";
     button.dataset.sectionToggle = "";
     button.setAttribute("aria-controls", content.id);
-    button.setAttribute("aria-keyshortcuts", "Escape");
     button.append(...Array.from(heading.childNodes));
     const indicator = document.createElement("span");
     indicator.className = "section-toggle__indicator";
@@ -104,6 +108,7 @@
       content.hidden = !open;
       section.dataset.sectionOpen = String(open);
       button.setAttribute("aria-expanded", String(open));
+      updateShortcut(button, open);
       refreshCollapseHint();
     };
     section.dataset.sectionCollapsible = "";
@@ -120,10 +125,15 @@
   document.addEventListener("focusout", dismissCollapseHint);
   window.addEventListener("blur", dismissCollapseHint);
   window.addEventListener("pagehide", dismissCollapseHint);
-  document.querySelectorAll("[data-publication-topic], [data-talk-topic]").forEach((group) => {
+  document.querySelectorAll(topicSelector).forEach((group) => {
     if (!sections.has(group.closest("[data-section]")?.id)) return;
-    group.querySelector("summary")?.setAttribute("aria-keyshortcuts", "Escape");
-    group.addEventListener("toggle", refreshCollapseHint);
+    const summary = group.querySelector("summary");
+    if (!summary) return;
+    updateShortcut(summary, group.open);
+    group.addEventListener("toggle", () => {
+      updateShortcut(summary, group.open);
+      refreshCollapseHint();
+    });
   });
 
   // Collapse only the disclosure that owns keyboard focus, from the inside
@@ -159,7 +169,7 @@
 
   const highlightDestination = (target) => {
     // A short paper code can point at an invisible alias inside the row.
-    const entry = target?.closest(".publication, .publication__related-version, .publication-reference, .talk-entry");
+    const entry = target?.closest(".publication, .publication__related-version, .publication-reference, .talk-entry, .talk-reference");
     activeHighlight?.remove();
     activeHighlight = null;
     if (!entry) return;

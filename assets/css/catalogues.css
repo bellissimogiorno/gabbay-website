@@ -171,24 +171,58 @@
   --catalogue-highlight: #ebe8ef;
 }
 
-/* Selected papers and topic indexes link to the full catalogue entries. */
-.publication-reference {
+/* Selected works and topic indexes link to the full catalogue entries. */
+.publication-reference,
+.talk-reference {
   padding: 0.7rem 0;
   border-bottom: 1px solid var(--rule);
 }
 
-.publication-reference > a {
+.publication-reference > a,
+.talk-reference > a {
   scroll-margin-top: 6rem;
   overflow-wrap: anywhere;
 }
 
-.publication-reference__metadata {
+.publication-reference__metadata,
+.talk-reference__metadata {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  column-gap: 0.75em;
   color: var(--ink);
   font-size: 0.88em;
+}
+
+/* One separator per boundary. Keep the dot with the following item
+   when a set of links wraps, and outside the underline of direct links. */
+:is(.publication-interface, .talk-interface) :is(
+  .publication__links, .talk-entry__links, .talk-entry__session-links,
+  .talk-entry__session-when, .publication__talks li
+) {
+  column-gap: 0;
+}
+
+:is(.publication-interface, .talk-interface) :is(
+  .publication__links, .talk-entry__links, .talk-entry__session-links,
+  .talk-entry__session-when, .publication__talks li,
+  .publication-reference__metadata, .talk-reference__metadata
+) > * + *::before {
+  display: inline-block;
+  width: 1.2em;
+  color: var(--ink-soft);
+  font-style: normal;
+  font-weight: 400;
+  text-align: center;
+  content: "·" / "";
+}
+
+:is(.publication-interface, .talk-interface) :is(.publication__links, .talk-entry__links) > li {
+  display: flex;
+  align-items: baseline;
+}
+
+:is(.publication-interface, .talk-interface) :is(.publication__links, .talk-entry__links) > li::before {
+  flex: none;
 }
 
 .publication-reference__metadata [data-publication-code] {
@@ -201,7 +235,7 @@
   font-size: 0.88em;
 }
 
-/* Full catalogue rows and talk topic groups follow the current DOM
+/* Full catalogue rows follow the current DOM
    order automatically when the existing controllers regroup the records.
    The article owns its padding, stripe and highlight so the entire row paints
    together, including the space to the right of its text. */
@@ -283,7 +317,8 @@
    detailed metadata and author prose remain available in Normal and print.
    Keep the 1em title size as a component fallback if final UI CSS is unavailable. */
 @media screen {
-  [data-catalogue-density="compact"] .publication-reference {
+  [data-catalogue-density="compact"] .publication-reference,
+  [data-catalogue-density="compact"] .talk-reference {
     padding-block: 0.35rem;
   }
 
@@ -385,21 +420,10 @@
     margin: 0;
   }
 
-  [data-catalogue-density="compact"] .publication__supersession::before {
-    color: var(--ink-soft);
-    content: " · ";
-  }
-
-  [data-catalogue-density="compact"] .catalogue-compact-metadata > :not(:last-child)::after {
-    margin-inline: 0.3em;
-    color: var(--ink-soft);
-    content: "·";
-  }
-
   [data-catalogue-density="compact"] :is(.publication__links, .talk-entry__links) {
     display: inline-flex;
     max-width: 100%;
-    gap: 0.15rem 0.7rem;
+    row-gap: 0.15rem;
     margin: 0;
     vertical-align: baseline;
   }
@@ -408,9 +432,23 @@
     max-width: 100%;
   }
 
-  [data-catalogue-density="compact"] :is(.publication__links, .talk-entry__links)::before {
+  [data-catalogue-density="compact"] .publication__links + .publication__talks:not([open]) {
+    display: inline-flex;
+    align-items: baseline;
+    margin-inline-start: 0;
+  }
+
+  /* Join the visible parts of the compact line. A session list or earlier
+     versions block ends the line, so subsequent links start their own row. */
+  [data-catalogue-density="compact"] .catalogue-compact-metadata > * + *::before,
+  [data-catalogue-density="compact"] .catalogue-compact-metadata:has(> *) + .publication__supersession::before,
+  [data-catalogue-density="compact"] .catalogue-compact-metadata:has(> *):not(
+    :has(~ .talk-entry__sessions, ~ .publication__related-versions)
+  ) ~ :is(.publication__links, .talk-entry__links)::before,
+  [data-catalogue-density="compact"] .publication__links + .publication__talks:not([open])::before {
+    margin-inline: 0.2em 0.45em;
     color: var(--ink-soft);
-    content: "·";
+    content: "·" / "";
   }
 
   [data-catalogue-density="compact"] .talk-entry__sessions {
@@ -466,26 +504,31 @@
 
 @media print {
   .publication__code {
+    align-self: baseline;
+    width: auto;
     color: inherit;
   }
 
-  /* Print the complete canonical catalogue once, even when Topic is selected.
-     Topic replicas and Selected lists must not duplicate the same records. */
+  /* Sorting moves the records, leaving the Date headings in place for
+     bookmarks. Print only the view that currently holds the full entries. */
   [data-publication-scope-panel="selected"],
   [data-talk-scope-panel="selected"],
   [data-publication-topic-trial],
-  [data-talk-topic-groups] {
+  [data-talk-topic-groups],
+  .catalogue-toolbar,
+  .catalogue-density {
     display: none !important;
   }
 
   [data-publication-scope-panel="full"],
   [data-talk-scope-panel="full"],
-  [data-publication-view-panel]:not([data-publication-topic-trial]),
-  [data-talk-view-panel]:not([data-talk-topic-groups]) {
+  [data-publication-view-panel]:has([data-publication-item]),
+  [data-talk-view-panel]:has([data-talk-item]) {
     display: block !important;
   }
 
-  .catalogue-density {
+  [data-publication-view-panel]:not(:has([data-publication-item])),
+  [data-talk-view-panel]:not(:has([data-talk-item])) {
     display: none !important;
   }
 
@@ -494,18 +537,11 @@
     padding-inline: 0;
     background: transparent !important;
   }
-
-.catalogue-toolbar > :is(.publication-count, .talk-count) {
-  display: block !important;
-}
-
 }
 
 @media (pointer: coarse) {
-
-.catalogue-density__option > span {
-  min-width: 2.75rem;
-  min-height: 2.75rem;
-}
-
+  .catalogue-density__option > span {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
 }

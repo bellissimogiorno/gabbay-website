@@ -1504,7 +1504,9 @@ h2[tabindex="-1"]:focus-visible {
     clip: rect(0, 0, 0, 0);
   }
 
+  /* Measure each link's offsetLeft from this scroll area, excluding Overview. */
   .is-exploring .topic-nav__items {
+    position: relative;
     display: flex;
     min-width: 0;
     flex: 1 1 auto;
@@ -2808,8 +2810,6 @@ video[controls],
     text-decoration: underline;
   }
 
-  .publication,
-  .talk-entry,
   .software-item,
   .accolade {
     grid-template-columns: 3rem minmax(0, 1fr);
@@ -3246,9 +3246,25 @@ body {
     display: none !important;
   }
 
+  /* A type such as “Conference paper” needs more room than an icon.
+     Wrap type, year and paper code together above the title. */
   .publication,
   .talk-entry {
+    display: block;
     break-inside: avoid;
+  }
+
+  .entry-marker {
+    flex-flow: row wrap;
+    align-items: baseline;
+    gap: 0.2em 0.75em;
+    margin: 0 0 0.25em;
+    break-after: avoid;
+  }
+
+  .entry-marker > * {
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
 
   .publication-group,

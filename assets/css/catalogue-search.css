@@ -1,0 +1,113 @@
+/* The search covers both scopes. Keep its results separate from the selected view. */
+.catalogue-search {
+  margin-block: 0 1.25rem;
+  font-family: var(--modern);
+  font-size: 1rem;
+}
+
+.catalogue-search__controls,
+.catalogue-search__controls label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+}
+
+.catalogue-search__controls label:first-child {
+  flex: 1 1 25rem;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.catalogue-search input[type="search"] {
+  flex: 1 1 17rem;
+  min-width: 0;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 0.25rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: 400 1rem/1.4 var(--modern);
+}
+
+.catalogue-search input[type="checkbox"] {
+  margin: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--accent-dark);
+}
+
+.catalogue-search__controls label + label,
+.catalogue-search button {
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+
+.catalogue-search button {
+  padding-inline: 0.6rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--accent-dark);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.catalogue-search p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.9em;
+}
+
+.catalogue-search p:not(:empty) {
+  margin-top: 0.6rem;
+}
+
+.catalogue-search ul {
+  margin: 0.4rem 0 0;
+  padding: 0;
+  max-height: min(45vh, 25rem);
+  overflow-y: auto;
+  list-style: none;
+  background: var(--surface);
+}
+
+.catalogue-search li + li {
+  border-top: 1px solid var(--rule);
+}
+
+.catalogue-search li a {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.2rem 0.75rem;
+  padding: 0.65rem 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.catalogue-search li a span {
+  font-size: 0.875em;
+  color: var(--ink-soft);
+}
+
+.catalogue-search li a:hover {
+  background: var(--paper-deep);
+}
+
+.catalogue-search :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.catalogue-search li a:focus-visible {
+  outline-offset: -3px;
+}
+
+@media print {
+  .catalogue-search {
+    display: none;
+  }
+}
